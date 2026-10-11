@@ -2,6 +2,8 @@
 
 Orchid Engine is a 3D engine made in C++/OpenGL.
 
+![img.png](img.png)
+
 First time configuration:
 
 Create (if not already done) the following environment variable VCPKG_ROOT which roots to {USER}\vcpkg.
