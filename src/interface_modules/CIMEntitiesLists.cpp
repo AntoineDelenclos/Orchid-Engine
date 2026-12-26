@@ -5,7 +5,7 @@
 void CIMEntitiesLists::CIMEntitiesListsInterfaceModule(CEngine& engine, CEngineInterface& ui) {
     ImGui::Begin("Entities Lists");  
     std::string strHeaderCube = "Cube entities ("; strHeaderCube += std::to_string(engine.iENGGetNumberOfEntitiesTypeX(cube)).c_str(); strHeaderCube += ')';
-    if (ImGui::CollapsingHeader(strHeaderCube.c_str(), ImGuiTreeNodeFlags_DefaultOpen)) { //Mettre en DefaultOpen permet de réouvrir si on ajoute une entité du type correspondant
+    if (ImGui::CollapsingHeader(strHeaderCube.c_str(), ImGuiTreeNodeFlags_DefaultOpen)) { //Mettre en DefaultOpen permet de rï¿½ouvrir si on ajoute une entitï¿½ du type correspondant
         int draw_lines_cube = engine.iENGGetNumberOfEntitiesTypeX(cube);
         static int max_height_in_lines_cube = 5;
         ImGui::SetNextItemWidth(ImGui::GetFontSize() * 8);
@@ -14,7 +14,7 @@ void CIMEntitiesLists::CIMEntitiesListsInterfaceModule(CEngine& engine, CEngineI
         if (ImGui::BeginChild("ConstrainedChildCube", ImVec2(-FLT_MIN, 0.0f), ImGuiChildFlags_Border | ImGuiChildFlags_AutoResizeY)) {
             for (int nb_ent = 0; nb_ent < draw_lines_cube; nb_ent++) {
                 char label[128];
-                sprintf_s(label, engine.pcubENGCubeEntitiesList[nb_ent].strENTName.c_str(), nb_ent);
+                std::snprintf(label, sizeof(label), "%s##%d", engine.pcubENGCubeEntitiesList[nb_ent].strENTName.c_str(), nb_ent);
                 ImU32 text_color; glm::vec4 rgbc;
                 if (engine.pcubENGCubeEntitiesList[nb_ent].bENTActive) {
                     rgbc = vec4HexToRGBAColor(ACTIVE_COLOR);
@@ -50,7 +50,7 @@ void CIMEntitiesLists::CIMEntitiesListsInterfaceModule(CEngine& engine, CEngineI
         if (ImGui::BeginChild("ConstrainedChildDirectional", ImVec2(-FLT_MIN, 0.0f), ImGuiChildFlags_Border | ImGuiChildFlags_AutoResizeY)) {
             for (int nb_ent = 0; nb_ent < draw_lines_directional; nb_ent++) {
                 char label[128];
-                sprintf_s(label, engine.pligENGDirectionalLightsList[nb_ent].strENTName.c_str(), nb_ent);
+                std::snprintf(label, sizeof(label), "%s##%d", engine.pligENGDirectionalLightsList[nb_ent].strENTName.c_str(), nb_ent);
                 ImU32 text_color; glm::vec4 rgbc;
                 if (engine.pligENGDirectionalLightsList[nb_ent].bENTActive) {
                     rgbc = vec4HexToRGBAColor(ACTIVE_COLOR);
@@ -89,7 +89,7 @@ void CIMEntitiesLists::CIMEntitiesListsInterfaceModule(CEngine& engine, CEngineI
             for (int nb_ent = 0; nb_ent < draw_lines_point; nb_ent++) {
                 // FIXME: Good candidate to use ImGuiSelectableFlags_SelectOnNav
                 char label[128];
-                sprintf_s(label, engine.pligENGPointLightsList[nb_ent].strENTName.c_str(), nb_ent);
+                std::snprintf(label, sizeof(label), "%s##%d",engine.pligENGPointLightsList[nb_ent].strENTName.c_str(), nb_ent);
                 ImU32 text_color; glm::vec4 rgbc;
                 if (engine.pligENGPointLightsList[nb_ent].bENTActive) {
                     rgbc = vec4HexToRGBAColor(ACTIVE_COLOR);
@@ -128,7 +128,7 @@ void CIMEntitiesLists::CIMEntitiesListsInterfaceModule(CEngine& engine, CEngineI
             for (int nb_ent = 0; nb_ent < draw_lines_spot; nb_ent++) {
                 // FIXME: Good candidate to use ImGuiSelectableFlags_SelectOnNav
                 char label[128];
-                sprintf_s(label, engine.pligENGSpotLightsList[nb_ent].strENTName.c_str(), nb_ent);
+                std::snprintf(label, sizeof(label), "%s##%d", engine.pligENGSpotLightsList[nb_ent].strENTName.c_str(), nb_ent);
                 ImU32 text_color; glm::vec4 rgbc;
                 if (engine.pligENGSpotLightsList[nb_ent].bENTActive) {
                     rgbc = vec4HexToRGBAColor(ACTIVE_COLOR);

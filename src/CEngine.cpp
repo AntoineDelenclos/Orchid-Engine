@@ -8,20 +8,43 @@
 
 //Default constructor
 CEngine::CEngine() {
-	glfwInit();
 	if (!glfwInit()) {
 		std::cout << "erreur initialisation" << std::endl;
 		CException exception(GLFW_INIT_ERREUR);
 		throw(exception);
 	}
+
+	//OpenGL version 4.1 to be compatible with MacOS (last version supported):
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
+	// glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, 1); //Va permettre d'accéder au Debug Context (version 4.3+)
+	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); //Permet d'utiliser le GPU et les vertex (nouveautes OpenGL)
+	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE); //Obligatoire pour macOS
+	glfwWindowHint(GLFW_RESIZABLE, GL_TRUE); //Fenetre redimensionnable ou non
+
 	uiENGWidth = 1920;
 	uiENGHeight = 1080;
+	pwindowENGWindow = glfwCreateWindow(uiENGWidth, uiENGHeight, "OrchidEngine", nullptr, nullptr);
+	if (pwindowENGWindow == nullptr) {
+		CException exception(GLFW_WINDOW_CREATION);
+		throw(exception);
+	}
+	glfwMakeContextCurrent(pwindowENGWindow);
+	pmonitorENGMonitor = glfwGetPrimaryMonitor();
+
+	glewExperimental = GL_TRUE;
+	if (GLEW_OK != glewInit()) {
+		CException exception(GLEW_NOT_INITIALIZE);
+		throw(exception);
+	}
+
+	glfwGetFramebufferSize(pwindowENGWindow, &iENGScreenWidth, &iENGScreenHeight);
+
+
 	pgfENGBackgroundColor[0] = 0.2f;
 	pgfENGBackgroundColor[1] = 0.4f;
 	pgfENGBackgroundColor[2] = 0.8f;
 	pgfENGBackgroundColor[3] = 1.0f;
-	
-
 	dENGPrevTime = 0.0; dENGCrntTime = 0.0; dENGDiffTime = 0.0;
 	uiENGFpsTempCounter = 0;
 	iENGFpsLimiter = 180;
@@ -33,8 +56,6 @@ CEngine::CEngine() {
 		pgfENGFrameDelayMSBuffer[boucle_init] = (GLfloat)boucle_init / 1000;
 	}
 
-	pmonitorENGMonitor = glfwGetPrimaryMonitor();
-	pwindowENGWindow = glfwCreateWindow(uiENGWidth, uiENGHeight, "OrchidEngine", nullptr, nullptr);
 	uiENGState = 1;
 	vec3ENGAbsoluteEnginePosition = { 0.0f,0.0f,0.0f };
 
@@ -161,31 +182,6 @@ std::string CEngine::strENGGetAssetsTexturesFolder() {
 
 //Launch the mandatory code line to run OpenGL and create the main window
 void CEngine::ENGStart() {
-	//OpenGL version 4.1 to be compatible with MacOS (last version supported):
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
-	// glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, 1); //Va permettre d'accéder au Debug Context (version 4.3+)
-	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); //Permet d'utiliser le GPU et les vertex (nouveaut�s OpenGL)
-	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE); //Obligatoire pour macOS
-	glfwWindowHint(GLFW_RESIZABLE, GL_TRUE); //Fen�tre redimensionnable ou non
-
-	glfwGetFramebufferSize(pwindowENGWindow, &iENGScreenWidth, &iENGScreenHeight);
-
-	//Create a windowed mode window and its OpenGL context
-	if (pwindowENGWindow == nullptr) {
-		CException exception(GLFW_WINDOW_CREATION);
-		throw(exception);
-	}
-
-	//Make the window's context current
-	glfwMakeContextCurrent(pwindowENGWindow);
-
-	glewExperimental = GL_TRUE; //utile pour avoir la gestion moderne des pointeurs
-	if (GLEW_OK != glewInit()) {
-		CException exception(GLEW_NOT_INITIALIZE);
-		throw(exception);
-	}
-
 	//Creating shaders use in the engine
 	shaENGCoreShader = CShader("../shaders/core.vert", "../shaders/core.frag");
 	shaENGLightShader = CShader("../shaders/light.vert", "../shaders/light.frag");

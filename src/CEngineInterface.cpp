@@ -24,7 +24,7 @@ CEngineInterface::CEngineInterface(CEngine &engine) {
     iEGIFpsLimiter = engine.iENGFpsLimiter;
     iEGIWidth = engine.uiENGWidth;
     iEGIHeight = engine.uiENGHeight;
-    piEGITexturePanelSize[0] = 32; //Taille minimum d'une fenêtre ImGui.
+    piEGITexturePanelSize[0] = 32; //Taille minimum d'une fenï¿½tre ImGui.
     piEGITexturePanelSize[1] = 32;
     iEGINombreTexturesParLigne = 1;
     //New entity values
@@ -64,7 +64,7 @@ CEngineInterface::CEngineInterface(CEngine &engine) {
     iEGITextureNumber = 0;
     //3D models
     siEGISelectedModel = -1;
-    strcpy_s(pcEGINewModelPath, sizeof(pcEGINewModelPath), "../data/assets/models/backpack/backpack.obj");
+    std::snprintf(pcEGINewModelPath, sizeof(pcEGINewModelPath), "../data/assets/models/backpack/backpack.obj");
     rdrEGIRender = CRender();
 
     //Launch commands for ImGui and ImPlot
@@ -76,7 +76,7 @@ CEngineInterface::CEngineInterface(CEngine &engine) {
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable; //Va permettre de mettre le docking en place 
     ImGui::StyleColorsDark();
     ImGui_ImplGlfw_InitForOpenGL(engine.pwindowENGWindow, true);
-    ImGui_ImplOpenGL3_Init("#version 460");
+    ImGui_ImplOpenGL3_Init("#version 410");
 }
 
 CEngineInterface::~CEngineInterface() {
@@ -109,13 +109,13 @@ void CEngineInterface::EGIFullscreenUpdate(CEngine &engine) {
     }
     else {
         glfwSetWindowMonitor(engine.pwindowENGWindow, engine.pmonitorENGMonitor, 0, 0, engine.uiENGWidth, engine.uiENGHeight, 0);
-        glfwSwapInterval(0); //Désactive le VSync
+        glfwSwapInterval(0); //Dï¿½sactive le VSync
     }
 
     bEGIFullscreenPrev = bEGIFullscreen;
 }
 
-//Fonction à compléter notamment avec les wireframe et le fullscreen car les laisser dans l'interface est moins logique
+//Fonction ï¿½ complï¿½ter notamment avec les wireframe et le fullscreen car les laisser dans l'interface est moins logique
 void CEngineInterface::EGIInterfaceToEngine(CEngine &engine) {
     engine.ENGSetFpsLimit(iEGIFpsLimiter);
 }

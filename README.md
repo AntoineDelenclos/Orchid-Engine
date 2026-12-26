@@ -19,3 +19,6 @@ The --host-triplet flag is needed because vcpkg's host tools default to x64-wind
 which isn't available when only the MinGW toolchain (e.g. CLion's bundled one) is installed.
 
 Then use CMake with the MinGW toolchain
+
+
+Nouveautés : penser à rajouter dans CMake options -DCMAKE_TOOLCHAIN_FILE=/Users/antoine/vcpkg/scripts/buildsystems/vcpkg.cmake si on est pas sur Windows

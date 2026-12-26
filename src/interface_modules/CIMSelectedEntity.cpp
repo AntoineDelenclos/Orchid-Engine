@@ -5,13 +5,13 @@
 
 //Display informations about selected entity : ID, Position X,Y,Z et texture pour l'instant
 void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngineInterface& ui) {
-    ImGui::Begin("Selected entity"); //Essayer de passer le nom de l'entité
-    //Pour nos différentes entités cubes
+    ImGui::Begin("Selected entity"); //Essayer de passer le nom de l'entitï¿½
+    //Pour nos diffï¿½rentes entitï¿½s cubes
     if (ui.siEGISelectedEntity_cube >= 0 && ui.siEGISelectedType == 0) {
         ImGui::Checkbox("Active", &engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].bENTActive);
         static char nameBuffer[128];
-        strcpy_s(nameBuffer, sizeof(nameBuffer),
-                 engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].strENTName.c_str());
+        std::snprintf(nameBuffer, sizeof(nameBuffer),
+        engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].strENTName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].strENTName = nameBuffer;
         }
@@ -65,7 +65,7 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
     if (ui.siEGISelectedEntity_dir_light >= 0 && ui.siEGISelectedType == 1) {
         ImGui::Checkbox("Active", &engine.pligENGDirectionalLightsList[ui.siEGISelectedEntity_dir_light].bENTActive);
         static char nameBuffer[128];
-        strcpy_s(nameBuffer, sizeof(nameBuffer),
+        std::snprintf(nameBuffer, sizeof(nameBuffer),
                  engine.pligENGDirectionalLightsList[ui.siEGISelectedEntity_dir_light].strENTName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             engine.pligENGDirectionalLightsList[ui.siEGISelectedEntity_dir_light].strENTName = nameBuffer;
@@ -111,7 +111,7 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
     if (ui.siEGISelectedEntity_point_light >= 0 && ui.siEGISelectedType == 2) {
         ImGui::Checkbox("Active", &engine.pligENGPointLightsList[ui.siEGISelectedEntity_point_light].bENTActive);
         static char nameBuffer[128];
-        strcpy_s(nameBuffer, sizeof(nameBuffer),
+        std::snprintf(nameBuffer, sizeof(nameBuffer),
                  engine.pligENGPointLightsList[ui.siEGISelectedEntity_point_light].strENTName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             engine.pligENGPointLightsList[ui.siEGISelectedEntity_point_light].strENTName = nameBuffer;
@@ -156,7 +156,7 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
     if (ui.siEGISelectedEntity_spot_light >= 0 && ui.siEGISelectedType == 3) {
         ImGui::Checkbox("Active", &engine.pligENGSpotLightsList[ui.siEGISelectedEntity_spot_light].bENTActive);
         static char nameBuffer[128];
-        strcpy_s(nameBuffer, sizeof(nameBuffer),
+        std::snprintf(nameBuffer, sizeof(nameBuffer),
                  engine.pligENGSpotLightsList[ui.siEGISelectedEntity_spot_light].strENTName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             engine.pligENGSpotLightsList[ui.siEGISelectedEntity_spot_light].strENTName = nameBuffer;
@@ -200,12 +200,12 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
         ImGui::SliderFloat("Diffuse Strength", &engine.pligENGSpotLightsList[pos_lig].gfLIGDiffuseStrength, 0.f, 1.f);
         ImGui::SliderFloat("Specular Strength", &engine.pligENGSpotLightsList[pos_lig].gfLIGSpecularStrength, 0.f, 256.f);
     }
-    //Cas d'un modèle 3D custom (chargé depuis la fenêtre "Models")
+    //Cas d'un modï¿½le 3D custom (chargï¿½ depuis la fenï¿½tre "Models")
     if (ui.siEGISelectedModel >= 0 && ui.siEGISelectedModel < (int)engine.modENGModels.size() && ui.siEGISelectedType == 4) {
         CModel& model = engine.modENGModels[ui.siEGISelectedModel];
         ImGui::Checkbox("Active", &model.bMODActive);
         char nameBuffer[128];
-        strcpy_s(nameBuffer, sizeof(nameBuffer), model.strMODName.c_str());
+        std::snprintf(nameBuffer, sizeof(nameBuffer), model.strMODName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             model.strMODName = nameBuffer;
         }

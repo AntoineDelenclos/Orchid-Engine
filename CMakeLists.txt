@@ -4,7 +4,11 @@ cmake_minimum_required(VERSION 3.20)
 if(DEFINED ENV{VCPKG_ROOT} AND NOT DEFINED CMAKE_TOOLCHAIN_FILE)
     set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" CACHE STRING "")
 endif()
-set(VCPKG_TARGET_TRIPLET x64-mingw-static CACHE STRING "")
+
+if(CMAKE_HOST_WIN32)
+    set(VCPKG_TARGET_TRIPLET x64-mingw-static CACHE STRING "")
+    set(VCPKG_HOST_TRIPLET x64-mingw-static CACHE STRING "")
+endif()
 
 project(OrchidEngine VERSION 1.0.0 LANGUAGES CXX)
 
@@ -17,7 +21,7 @@ find_package(glfw3 CONFIG REQUIRED)
 find_package(GLEW CONFIG REQUIRED)
 find_package(glm CONFIG REQUIRED)
 find_package(assimp CONFIG REQUIRED)
-
+find_package(nfd CONFIG REQUIRED)
 
 file(GLOB_RECURSE ENGINE_SOURCES "src/*.cpp")
 
@@ -57,6 +61,7 @@ target_link_libraries(Orchid PRIVATE
         GLEW::GLEW
         glm::glm
         assimp::assimp
+        nfd::nfd
 )
 
 if(MINGW)

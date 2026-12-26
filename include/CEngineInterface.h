@@ -4,9 +4,9 @@
 //Use to convert wstring -> string
 #include <locale>
 #include <codecvt>
-#include <windows.h>
+#include <nfd.h>
 #define SIZE_TEXTURE_INTERFACE 100 //Taille de chaque texture dans les modules
-#define ACTIVE_COLOR "#00FF00" //Couleur dans l'interface qui va montrer si une entité est activée ou non
+#define ACTIVE_COLOR "#00FF00" //Couleur dans l'interface qui va montrer si une entitï¿½ est activï¿½e ou non
 #define UNACTIVE_COLOR "#FF0000"
 
 class CEngineInterface {
@@ -46,8 +46,8 @@ public:
 	int siEGISelectedEntity_dir_light;
 	int siEGISelectedEntity_point_light;
 	int siEGISelectedEntity_spot_light;
-	int siEGISelectedType; //Default -1 ; 0 pour cube, 1 pour directional, etc. Permet de faire en sorte qu'après sélection
-	//de différentes entités de types différents, seule la dernière entité sélectionnée ait ses attributs de modifiable
+	int siEGISelectedType; //Default -1 ; 0 pour cube, 1 pour directional, etc. Permet de faire en sorte qu'aprï¿½s sï¿½lection
+	//de diffï¿½rentes entitï¿½s de types diffï¿½rents, seule la derniï¿½re entitï¿½ sï¿½lectionnï¿½e ait ses attributs de modifiable
 	std::string strEGISelectedName;
 	char testNameInput;
 
