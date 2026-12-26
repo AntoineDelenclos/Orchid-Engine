@@ -40,8 +40,8 @@ CEngine::CEngine() {
 
 	//CEngine* enginecopy = this;
 	//prdrENGRenderPipeline = new CRender;
-	strENGAssetsTexturesFolder = "../data/assets/textures/"; //La racine était le .vcxproj. -> ../../Assets/Textures/
-	//La nouvelle racine est le dossier où est Orchid.exe alors ../data/assets/textures/
+	strENGAssetsTexturesFolder = "../data/assets/textures/"; //La racine ï¿½tait le .vcxproj. -> ../../Assets/Textures/
+	//La nouvelle racine est le dossier oï¿½ est Orchid.exe alors ../data/assets/textures/
 
 	iENGMaxNumberOfTextures = 100;
 	pstrENGTexturesPath = new std::string[iENGMaxNumberOfTextures];
@@ -161,13 +161,13 @@ std::string CEngine::strENGGetAssetsTexturesFolder() {
 
 //Launch the mandatory code line to run OpenGL and create the main window
 void CEngine::ENGStart() {
-	//OpenGL version 4.6 (last version released):
+	//OpenGL version 4.1 to be compatible with MacOS (last version supported):
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
-	glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, 1); //Va permettre d'accéder au Debug Context (version 4.3+)
-	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); //Permet d'utiliser le GPU et les vertex (nouveautés OpenGL)
-	//glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE); //Obligatoire pour macOS
-	glfwWindowHint(GLFW_RESIZABLE, GL_TRUE); //Fenêtre redimensionnable ou non
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
+	// glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, 1); //Va permettre d'accÃ©der au Debug Context (version 4.3+)
+	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); //Permet d'utiliser le GPU et les vertex (nouveautï¿½s OpenGL)
+	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE); //Obligatoire pour macOS
+	glfwWindowHint(GLFW_RESIZABLE, GL_TRUE); //Fenï¿½tre redimensionnable ou non
 
 	glfwGetFramebufferSize(pwindowENGWindow, &iENGScreenWidth, &iENGScreenHeight);
 
@@ -213,7 +213,7 @@ void CEngine::ENGStart() {
 	tex_s.TEXBinding(*this);
 	ENGAddTextureToAllTexturesList(tex_s);
 
-	//glViewport(0, 0, iENGScreenWidth, iENGScreenHeight); //Redimensionne relativement à la taille d'écran
+	//glViewport(0, 0, iENGScreenWidth, iENGScreenHeight); //Redimensionne relativement ï¿½ la taille d'ï¿½cran
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_BLEND); //Permet d'activer le canal de transparence (alpha)
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -237,7 +237,7 @@ void CEngine::ENGFpsCounterAndLimiter() {
 		uiENGFpsTempCounter = 0;
 	}
 
-	//Décaler de 1 vers la gauche (utile pour le graphe d'affichage des FPS sur les dernières secondes)
+	//Dï¿½caler de 1 vers la gauche (utile pour le graphe d'affichage des FPS sur les derniï¿½res secondes)
 	for (int boucle = 0; boucle < 999; boucle++) {
 		pgfENGFpsCounterBuffer[boucle] = pgfENGFpsCounterBuffer[boucle + 1];
 		//pgfENGFrameDelayMSBuffer[boucle] = pgfENGFrameDelayMSBuffer[boucle + 1];
@@ -324,7 +324,7 @@ void CEngine::ENGLightUpdate() {
 			glUniform3f(glGetUniformLocation(shaENGCoreShader.Program, locSpecular.c_str()), pligENGPointLightsList[boucle_point].gfLIGSpecularStrength, pligENGPointLightsList[boucle_point].gfLIGSpecularStrength, pligENGPointLightsList[boucle_point].gfLIGSpecularStrength);
 		}
 		else {
-			glUniform1i(glGetUniformLocation(shaENGCoreShader.Program, locActive.c_str()), 0); //Juste ca va return vec3(0.0,0.0,0.0) dans les calculs de lumière
+			glUniform1i(glGetUniformLocation(shaENGCoreShader.Program, locActive.c_str()), 0); //Juste ca va return vec3(0.0,0.0,0.0) dans les calculs de lumiï¿½re
 		}
 	}
 	//Spotlights
@@ -358,7 +358,7 @@ void CEngine::ENGLightUpdate() {
 }
 
 void CEngine::ENGFrameUpdate() {
-	if (uiENGState != 1) { //Penser à rajouter une méthode pour le changement d'état du moteur
+	if (uiENGState != 1) { //Penser ï¿½ rajouter une mï¿½thode pour le changement d'ï¿½tat du moteur
 		CException exception(ENGINE_NOT_RUNNING);
 		throw(exception);
 	}
