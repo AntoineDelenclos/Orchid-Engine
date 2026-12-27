@@ -10,8 +10,7 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
     if (ui.siEGISelectedEntity_cube >= 0 && ui.siEGISelectedType == 0) {
         ImGui::Checkbox("Active", &engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].bENTActive);
         static char nameBuffer[128];
-        std::snprintf(nameBuffer, sizeof(nameBuffer),
-        engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].strENTName.c_str());
+        std::snprintf(nameBuffer, sizeof(nameBuffer), "%s", engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].strENTName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].strENTName = nameBuffer;
         }
@@ -49,12 +48,12 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
             ui.rdrEGIRender.RDRUpdateCubeBuffer(engine, engine.pcubENGCubeEntitiesList[pos_cub], engine.pcubENGCubeEntitiesList[pos_cub].uiCUBId);
         }
         ImGui::Text("Texture :"); ImGui::SameLine(); //It's also the diffuse map
-        if (ImGui::ImageButton(reinterpret_cast<void*>((intptr_t)(engine.pcubENGCubeEntitiesList[pos_cub].uiENTTextureEngineNumber + 1)), ImVec2(SIZE_TEXTURE_INTERFACE, SIZE_TEXTURE_INTERFACE))) {
+        if (ImGui::ImageButton(reinterpret_cast<void*>(static_cast<intptr_t>(engine.pcubENGCubeEntitiesList[pos_cub].uiENTTextureEngineNumber + 1)), ImVec2(SIZE_TEXTURE_INTERFACE, SIZE_TEXTURE_INTERFACE))) {
             CIMTextures::CIMTexturesInterfaceModule(engine, ui);
             engine.pcubENGCubeEntitiesList[pos_cub].uiENTTextureEngineNumber = ui.iEGITextureNumber;
         }
         ImGui::Text("Specular map :"); ImGui::SameLine();
-        if (ImGui::ImageButton(reinterpret_cast<void*>((intptr_t)(engine.pcubENGCubeEntitiesList[pos_cub].uiCUBSpecularTextureEngineNumber + 1)), ImVec2(SIZE_TEXTURE_INTERFACE, SIZE_TEXTURE_INTERFACE))) {
+        if (ImGui::ImageButton(reinterpret_cast<void*>(static_cast<intptr_t>(engine.pcubENGCubeEntitiesList[pos_cub].uiCUBSpecularTextureEngineNumber + 1)), ImVec2(SIZE_TEXTURE_INTERFACE, SIZE_TEXTURE_INTERFACE))) {
             CIMTextures::CIMTexturesInterfaceModule(engine, ui);
             std::cout << "actuel = " << engine.pcubENGCubeEntitiesList[pos_cub].uiCUBSpecularTextureEngineNumber << std::endl;
             engine.pcubENGCubeEntitiesList[pos_cub].uiCUBSpecularTextureEngineNumber = ui.iEGITextureNumber;
@@ -65,8 +64,7 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
     if (ui.siEGISelectedEntity_dir_light >= 0 && ui.siEGISelectedType == 1) {
         ImGui::Checkbox("Active", &engine.pligENGDirectionalLightsList[ui.siEGISelectedEntity_dir_light].bENTActive);
         static char nameBuffer[128];
-        std::snprintf(nameBuffer, sizeof(nameBuffer),
-                 engine.pligENGDirectionalLightsList[ui.siEGISelectedEntity_dir_light].strENTName.c_str());
+        std::snprintf(nameBuffer, sizeof(nameBuffer), "%s", engine.pligENGDirectionalLightsList[ui.siEGISelectedEntity_dir_light].strENTName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             engine.pligENGDirectionalLightsList[ui.siEGISelectedEntity_dir_light].strENTName = nameBuffer;
         }
@@ -111,8 +109,7 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
     if (ui.siEGISelectedEntity_point_light >= 0 && ui.siEGISelectedType == 2) {
         ImGui::Checkbox("Active", &engine.pligENGPointLightsList[ui.siEGISelectedEntity_point_light].bENTActive);
         static char nameBuffer[128];
-        std::snprintf(nameBuffer, sizeof(nameBuffer),
-                 engine.pligENGPointLightsList[ui.siEGISelectedEntity_point_light].strENTName.c_str());
+        std::snprintf(nameBuffer, sizeof(nameBuffer), "%s", engine.pligENGPointLightsList[ui.siEGISelectedEntity_point_light].strENTName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             engine.pligENGPointLightsList[ui.siEGISelectedEntity_point_light].strENTName = nameBuffer;
         }
@@ -156,8 +153,7 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
     if (ui.siEGISelectedEntity_spot_light >= 0 && ui.siEGISelectedType == 3) {
         ImGui::Checkbox("Active", &engine.pligENGSpotLightsList[ui.siEGISelectedEntity_spot_light].bENTActive);
         static char nameBuffer[128];
-        std::snprintf(nameBuffer, sizeof(nameBuffer),
-                 engine.pligENGSpotLightsList[ui.siEGISelectedEntity_spot_light].strENTName.c_str());
+        std::snprintf(nameBuffer, sizeof(nameBuffer), "%s", engine.pligENGSpotLightsList[ui.siEGISelectedEntity_spot_light].strENTName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             engine.pligENGSpotLightsList[ui.siEGISelectedEntity_spot_light].strENTName = nameBuffer;
         }
@@ -205,7 +201,7 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
         CModel& model = engine.modENGModels[ui.siEGISelectedModel];
         ImGui::Checkbox("Active", &model.bMODActive);
         char nameBuffer[128];
-        std::snprintf(nameBuffer, sizeof(nameBuffer), model.strMODName.c_str());
+        std::snprintf(nameBuffer, sizeof(nameBuffer), "%s", model.strMODName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             model.strMODName = nameBuffer;
         }

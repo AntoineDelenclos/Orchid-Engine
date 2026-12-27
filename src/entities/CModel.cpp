@@ -72,7 +72,7 @@ unsigned int TextureFromFile(const char* path, const std::string& directory, boo
         GLenum format;
         if (nrComponents == 1)
             format = GL_RED;
-        else if (nrComponents == 3)
+        if (nrComponents == 3)
             format = GL_RGB;
         else if (nrComponents == 4)
             format = GL_RGBA;

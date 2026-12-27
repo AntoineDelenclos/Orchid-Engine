@@ -4,14 +4,14 @@
 
 //Interface for textures
 void CIMTextures::CIMTexturesInterfaceModule(CEngine& engine, CEngineInterface& ui) {
-    ImGui::SetNextWindowSizeConstraints(ImVec2(0, 0), ImVec2((float)engine.iENGScreenWidth, (float)engine.iENGScreenHeight));
-    ImGui::SetNextWindowSize(ImVec2((float)ui.piEGITexturePanelSize[0], (float)ui.piEGITexturePanelSize[1]));
+    ImGui::SetNextWindowSizeConstraints(ImVec2(0, 0), ImVec2(static_cast<float>(engine.iENGScreenWidth), static_cast<float>(engine.iENGScreenHeight)));
+    ImGui::SetNextWindowSize(ImVec2(static_cast<float>(ui.piEGITexturePanelSize[0]), static_cast<float>(ui.piEGITexturePanelSize[1])));
     ImGui::Begin("Textures");
-    int nombre_texture_par_ligne = (int)(ImGui::GetWindowSize()[0]/SIZE_TEXTURE_INTERFACE);
-    if (nombre_texture_par_ligne != 0) { //Cas o� on est sur la fen�tre (on va alors freeze lors des ALT+TAB)
-        ui.iEGINombreTexturesParLigne = nombre_texture_par_ligne; //Permet de resize l'interface de s�lection de texture en fonction de ce que souhaite l'utilisateur
-        ui.piEGITexturePanelSize[0] = (int)ImGui::GetWindowSize()[0]; //On veut stocker les valeurs de la fen�tre ImGui pour pouvoir avoir les bonnes dimensions lorsqu'on revient sur la fen�tre
-        ui.piEGITexturePanelSize[1] = (int)ImGui::GetWindowSize()[1];
+    int nombre_texture_par_ligne = static_cast<int>(ImGui::GetWindowSize()[0] / SIZE_TEXTURE_INTERFACE);
+    if (nombre_texture_par_ligne != 0) { //Cas ou on est sur la fen�tre (on va alors freeze lors des ALT+TAB)
+        ui.iEGINombreTexturesParLigne = nombre_texture_par_ligne; //Permet de resize l'interface de selection de texture en fonction de ce que souhaite l'utilisateur
+        ui.piEGITexturePanelSize[0] = static_cast<int>(ImGui::GetWindowSize()[0]); //On veut stocker les valeurs de la fen�tre ImGui pour pouvoir avoir les bonnes dimensions lorsqu'on revient sur la fen�tre
+        ui.piEGITexturePanelSize[1] = static_cast<int>(ImGui::GetWindowSize()[1]);
     }
     ImGui::BeginChild("Textures panel", ImVec2(0, 0), true);
     for (int boucle_tex = 0; boucle_tex < engine.uiENGNumberOfTexturesFile; boucle_tex++) {

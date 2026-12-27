@@ -206,7 +206,7 @@ glm::vec4 vec4HexToRGBAColor(std::string hex_code) {
             CException exception = CException(HEX_FORMAT_INCORRECT);
             throw exception;
         }
-        int index = (int)(itr - HEX.begin());
+        int index = static_cast<int>(itr - HEX.begin());
         if (i == 1) { color.x += index * 16; }
         if (i == 2) { color.x += index; }
         if (i == 3) { color.y += index * 16; }
@@ -229,9 +229,9 @@ glm::vec4 vec4HexToRGBAColor(std::string hex_code) {
 //Va permettre d'avoir le nombre a ajouter dans les textures coords
 unsigned int iEntierParcourtTexture(unsigned int nombre_sous_textures) {
     unsigned int entier_parcourt = 0;
-    entier_parcourt = (unsigned int)sqrt(nombre_sous_textures);
+    entier_parcourt = static_cast<unsigned int>(sqrt(nombre_sous_textures));
     if (entier_parcourt < sqrt(nombre_sous_textures)) {
-        entier_parcourt = (unsigned int)sqrt(nombre_sous_textures) + 1;
+        entier_parcourt = static_cast<unsigned int>(sqrt(nombre_sous_textures)) + 1;
     }
     return entier_parcourt;
 }
