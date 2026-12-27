@@ -97,9 +97,9 @@ vec3 point_light_calcul(PointLight light, vec3 normal, vec3 view){
 	float distance = length(light.position - crntPos);
 	float attenuation = 1.0 / (light.constant + light.linear * distance + light.quadratic * (distance*distance));
 
-	ambientVec += attenuation;
-	diffuseVec += attenuation;
-	specularVec += attenuation;
+	ambientVec *= attenuation;
+	diffuseVec *= attenuation;
+	specularVec *= attenuation;
 
 	return (ambientVec + diffuseVec + specularVec);
 }
@@ -131,7 +131,7 @@ vec3 spot_light_calcul(SpotLight light, vec3 normal, vec3 view){
 }
 
 vec3 directionalLightsGlobalCalcul(vec3 normal, vec3 view){
-	vec3 dirResult;
+	vec3 dirResult = vec3(0.0);
 	for (int i = 0; i < number_dir_light; i++){
 		dirResult += directional_light_calcul(directionalLights[i], normal, view);
 	}
@@ -139,7 +139,7 @@ vec3 directionalLightsGlobalCalcul(vec3 normal, vec3 view){
 }
 
 vec3 pointLightsGlobalCalcul(vec3 normal, vec3 view){
-	vec3 pointResult;
+	vec3 pointResult = vec3(0.0);
 	for (int i = 0; i < number_point_light; i++){
 		pointResult += point_light_calcul(pointLights[i], normal, view);
 	}
@@ -147,7 +147,7 @@ vec3 pointLightsGlobalCalcul(vec3 normal, vec3 view){
 }
 
 vec3 spotLightsGlobalCalcul(vec3 normal, vec3 view){
-	vec3 spotResult;
+	vec3 spotResult = vec3(0.0);
 	for (int i = 0; i < number_spot_light; i++){
 		spotResult += spot_light_calcul(spotLights[i], normal, view);
 	}
@@ -160,12 +160,12 @@ void main(){
 	
 	vec3 normalVec = normalize(Normal);
 	vec3 viewDir = normalize(viewPos - crntPos);
-	vec3 result;
+	vec3 result = vec3(0.0);
 
 	result += directionalLightsGlobalCalcul(normalVec, viewDir);
 	result += pointLightsGlobalCalcul(normalVec, viewDir);
 	result += spotLightsGlobalCalcul(normalVec, viewDir);
-	
+
 	ObjectColor *= result;
 	FragColor = vec4(ObjectColor, material.transparency);
 }
