@@ -39,9 +39,9 @@ void CIMNewEntity::CIMNewEntityInterfaceModule(CEngine& engine, CEngineInterface
     ImGui::SliderFloat("Scale ratio", &ui.gfEGINewEntityScaleRatio, 0.0f, 100.0f);
     //Entity's material values
     if (entityTypeCombo == 0) {
-        ImGui::SliderFloat3("Cube's ambient", (float*)&ui.vec3EGINewEntityAmbient, 0.0f, 1.0f);
-        ImGui::SliderFloat3("Cube's diffuse", (float*)&ui.vec3EGINewEntityDiffuse, 0.0f, 1.0f);
-        ImGui::SliderFloat3("Cube's specular", (float*)&ui.vec3EGINewEntitySpecular, 0.0f, 1.0f);
+        ImGui::SliderFloat3("Cube's ambient", reinterpret_cast<float*>(&ui.vec3EGINewEntityAmbient), 0.0f, 1.0f);
+        ImGui::SliderFloat3("Cube's diffuse", reinterpret_cast<float*>(&ui.vec3EGINewEntityDiffuse), 0.0f, 1.0f);
+        ImGui::SliderFloat3("Cube's specular", reinterpret_cast<float*>(&ui.vec3EGINewEntitySpecular), 0.0f, 1.0f);
         ImGui::SliderFloat("Cube's shininess", &ui.fEGINewEntityShininess, 0.0f, 1.0f);
         ImGui::SliderFloat("Cube's transparency", &ui.fEGINewEntityTransparency, 0.0f, 1.0f);
     }

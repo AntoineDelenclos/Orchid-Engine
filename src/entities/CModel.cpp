@@ -4,7 +4,7 @@ CModel::CModel(std::string const& path, bool gamma) : gammaCorrection(gamma)
 {
     strMODPath = path;
     size_t nameStart = path.find_last_of("/\\");
-    strMODName = (nameStart == std::string::npos) ? path : path.substr(nameStart + 1);
+    strMODName = nameStart == std::string::npos ? path : path.substr(nameStart + 1);
     bMODActive = true;
     vec3MODPosition = glm::vec3(0.0f);
     vec3MODRotation = glm::vec3(0.0f);
@@ -72,7 +72,7 @@ unsigned int TextureFromFile(const char* path, const std::string& directory, boo
         GLenum format;
         if (nrComponents == 1)
             format = GL_RED;
-        else if (nrComponents == 3)
+        if (nrComponents == 3)
             format = GL_RGB;
         else if (nrComponents == 4)
             format = GL_RGBA;

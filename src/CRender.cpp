@@ -17,14 +17,14 @@ void CRender::RDRCreateMandatoryForCube(CEngine& engine, CCube& cube_entity, int
 	glBindBuffer(GL_ARRAY_BUFFER, engine.puiENGVBOCubesEngine[number]);
 	glBufferData(GL_ARRAY_BUFFER, cube_entity.uiCUBVerticesSize * sizeof(GLfloat), cube_entity.pgfCUBVertices, GL_STATIC_DRAW);
 	//Position
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(GLfloat), (GLvoid*)(0 * sizeof(GLfloat)));
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(GLfloat), reinterpret_cast<GLvoid*>(0 * sizeof(GLfloat)));
 	glEnableVertexAttribArray(0);
 	//Texture coordinates
-	glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(GLfloat), (GLvoid*)(3 * sizeof(GLfloat)));
+	glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(GLfloat), reinterpret_cast<GLvoid*>(3 * sizeof(GLfloat)));
 	//Logique : 1 pour l'id d'attribution, 2 pour le nombre d'infos par point (cf vertices), 8* car maintenant 8 infos par vertices par sommet
-	// et 3* car le 1er élément de texture coords commence au 3eme
+	// et 3* car le 1er ï¿½lï¿½ment de texture coords commence au 3eme
 	glEnableVertexAttribArray(1);
-	glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(GLfloat), (GLvoid*)(5 * sizeof(GLfloat)));
+	glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(GLfloat), reinterpret_cast<GLvoid*>(5 * sizeof(GLfloat)));
 	glEnableVertexAttribArray(2);
 	glBindVertexArray(0); //Unbind VAO
 }
@@ -41,19 +41,19 @@ void CRender::RDRCreateMandatoryForLight(CEngine& engine, CLight& light_entity, 
 	engine.ENGAddLightEntity(light_entity);
 
 	switch (light_entity.enumLIGType) {
-	case(directional):
+	case directional:
 		glGenVertexArrays(1, &engine.puiENGVAODirectionalLightsEngine[number]);
 		glGenBuffers(1, &engine.puiENGVBODirectionalLightsEngine[number]);
 		glBindVertexArray(engine.puiENGVAODirectionalLightsEngine[number]);
 		glBindBuffer(GL_ARRAY_BUFFER, engine.puiENGVBODirectionalLightsEngine[number]);
 		break;
-	case(point):
+	case point:
 		glGenVertexArrays(1, &engine.puiENGVAOPointLightsEngine[number]);
 		glGenBuffers(1, &engine.puiENGVBOPointLightsEngine[number]);
 		glBindVertexArray(engine.puiENGVAOPointLightsEngine[number]);
 		glBindBuffer(GL_ARRAY_BUFFER, engine.puiENGVBOPointLightsEngine[number]);
 		break;
-	case(spot):
+	case spot:
 		glGenVertexArrays(1, &engine.puiENGVAOSpotLightsEngine[number]);
 		glGenBuffers(1, &engine.puiENGVBOSpotLightsEngine[number]);
 		glBindVertexArray(engine.puiENGVAOSpotLightsEngine[number]);
@@ -62,9 +62,9 @@ void CRender::RDRCreateMandatoryForLight(CEngine& engine, CLight& light_entity, 
 	}
 	glBufferData(GL_ARRAY_BUFFER, light_entity.uiLIGVerticesSize * sizeof(GLfloat), light_entity.pgfLIGVertices, GL_STATIC_DRAW);
 	//Position
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat), (GLvoid*)(0 * sizeof(GLfloat)));
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat), reinterpret_cast<GLvoid*>(0 * sizeof(GLfloat)));
 	glEnableVertexAttribArray(0);
-	glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat), (GLvoid*)(3 * sizeof(GLfloat)));
+	glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat), reinterpret_cast<GLvoid*>(3 * sizeof(GLfloat)));
 	glEnableVertexAttribArray(1);
 	glBindVertexArray(0); //Unbind VAO
 }
@@ -74,9 +74,9 @@ void CRender::RDRUpdateLightBuffer(CEngine& engine, CLight& light_entity, int nu
 	if (light_entity.pgfLIGVertices == nullptr) return;
 	GLuint vbo = 0;
 	switch (light_entity.enumLIGType) {
-	case(directional): vbo = engine.puiENGVBODirectionalLightsEngine[number]; break;
-	case(point):       vbo = engine.puiENGVBOPointLightsEngine[number]; break;
-	case(spot):        vbo = engine.puiENGVBOSpotLightsEngine[number]; break;
+		case directional: vbo = engine.puiENGVBODirectionalLightsEngine[number]; break;
+		case point: vbo = engine.puiENGVBOPointLightsEngine[number]; break;
+		case spot: vbo = engine.puiENGVBOSpotLightsEngine[number]; break;
 	}
 	glBindBuffer(GL_ARRAY_BUFFER, vbo);
 	glBufferData(GL_ARRAY_BUFFER, light_entity.uiLIGVerticesSize * sizeof(GLfloat), light_entity.pgfLIGVertices, GL_STATIC_DRAW);
@@ -107,13 +107,13 @@ void CRender::RDRLightVerticesAndTextureRendering(CEngine& engine, CLight& light
 	//std::cout << light_entity.uiLIGId << std::endl;
 	glBindTexture(GL_TEXTURE_2D, engine.ptexENGAllTextures[light_entity.uiENTTextureEngineNumber].guiTEXGetNumeroTexture());
 	switch (light_entity.enumLIGType) {
-	case(directional):
+	case directional:
 		glBindVertexArray(engine.puiENGVAODirectionalLightsEngine[number]);
 		break;
-	case(point):
+	case point:
 		glBindVertexArray(engine.puiENGVAOPointLightsEngine[number]);
 		break;
-	case(spot):
+	case spot:
 		glBindVertexArray(engine.puiENGVAOSpotLightsEngine[number]);
 		break;
 	}

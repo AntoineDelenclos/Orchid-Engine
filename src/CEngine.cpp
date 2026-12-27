@@ -8,20 +8,43 @@
 
 //Default constructor
 CEngine::CEngine() {
-	glfwInit();
 	if (!glfwInit()) {
 		std::cout << "erreur initialisation" << std::endl;
 		CException exception(GLFW_INIT_ERREUR);
-		throw(exception);
+		throw exception;
 	}
+
+	//OpenGL version 4.1 to be compatible with MacOS (last version supported):
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
+	// glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, 1); //Va permettre d'accéder au Debug Context (version 4.3+)
+	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); //Permet d'utiliser le GPU et les vertex (nouveautes OpenGL)
+	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE); //Obligatoire pour macOS
+	glfwWindowHint(GLFW_RESIZABLE, GL_TRUE); //Fenetre redimensionnable ou non
+
 	uiENGWidth = 1920;
 	uiENGHeight = 1080;
+	pwindowENGWindow = glfwCreateWindow(uiENGWidth, uiENGHeight, "OrchidEngine", nullptr, nullptr);
+	if (pwindowENGWindow == nullptr) {
+		CException exception(GLFW_WINDOW_CREATION);
+		throw exception;
+	}
+	glfwMakeContextCurrent(pwindowENGWindow);
+	pmonitorENGMonitor = glfwGetPrimaryMonitor();
+
+	glewExperimental = GL_TRUE;
+	if (GLEW_OK != glewInit()) {
+		CException exception(GLEW_NOT_INITIALIZE);
+		throw exception;
+	}
+
+	glfwGetFramebufferSize(pwindowENGWindow, &iENGScreenWidth, &iENGScreenHeight);
+
+
 	pgfENGBackgroundColor[0] = 0.2f;
 	pgfENGBackgroundColor[1] = 0.4f;
 	pgfENGBackgroundColor[2] = 0.8f;
 	pgfENGBackgroundColor[3] = 1.0f;
-	
-
 	dENGPrevTime = 0.0; dENGCrntTime = 0.0; dENGDiffTime = 0.0;
 	uiENGFpsTempCounter = 0;
 	iENGFpsLimiter = 180;
@@ -30,11 +53,9 @@ CEngine::CEngine() {
 
 	for (int boucle_init = 0; boucle_init < 999; boucle_init++) {
 		pgfENGFpsCounterBuffer[boucle_init] = 0.0;
-		pgfENGFrameDelayMSBuffer[boucle_init] = (GLfloat)boucle_init / 1000;
+		pgfENGFrameDelayMSBuffer[boucle_init] = static_cast<GLfloat>(boucle_init) / 1000;
 	}
 
-	pmonitorENGMonitor = glfwGetPrimaryMonitor();
-	pwindowENGWindow = glfwCreateWindow(uiENGWidth, uiENGHeight, "OrchidEngine", nullptr, nullptr);
 	uiENGState = 1;
 	vec3ENGAbsoluteEnginePosition = { 0.0f,0.0f,0.0f };
 
@@ -119,7 +140,7 @@ CEngine::~CEngine() {
 void CEngine::ENGSetFpsLimit(int limit) {
 	iENGFpsLimiter = limit;
 }
-int CEngine::iENGGetFpsLimit() {
+int CEngine::iENGGetFpsLimit() const {
 	return iENGFpsLimiter;
 }
 void CEngine::ENGSetNumberOfEntities(int type_of_entity, int nb_of_ent) {
@@ -141,19 +162,19 @@ int CEngine::iENGGetTotalNumberOfEntities() {
 void CEngine::ENGSetNextFreeEntityID(int type_of_entity, unsigned int next_id) {
 	puiENGNextFreeEntitiesIDs[type_of_entity] = next_id;
 }
-void CEngine::ENGIncrementNextFreeEntityID(int type_of_entity, int val_of_inc) {
-	puiENGNextFreeEntitiesIDs[type_of_entity] += val_of_inc;
+void CEngine::ENGIncrementNextFreeEntityID(int type_of_entity, int value_of_inc) {
+	puiENGNextFreeEntitiesIDs[type_of_entity] += value_of_inc;
 }
-unsigned int CEngine::uiENGGetNextFreeEntityID(int type_of_entity) {
+unsigned int CEngine::uiENGGetNextFreeEntityID(int type_of_entity) const {
 	return puiENGNextFreeEntitiesIDs[type_of_entity];
 }
-unsigned int CEngine::uiENGGetNextFreeGlobalID() {
+unsigned int CEngine::uiENGGetNextFreeGlobalID() const {
 	return uiENGNextFreeGlobalID;
 }
 void CEngine::ENGSetAssetsTexturesFolder(std::string path) {
 	strENGAssetsTexturesFolder = path;
 }
-std::string CEngine::strENGGetAssetsTexturesFolder() {
+std::string CEngine::strENGGetAssetsTexturesFolder() const {
 	return strENGAssetsTexturesFolder;
 }
 
@@ -161,31 +182,6 @@ std::string CEngine::strENGGetAssetsTexturesFolder() {
 
 //Launch the mandatory code line to run OpenGL and create the main window
 void CEngine::ENGStart() {
-	//OpenGL version 4.1 to be compatible with MacOS (last version supported):
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
-	// glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, 1); //Va permettre d'accéder au Debug Context (version 4.3+)
-	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); //Permet d'utiliser le GPU et les vertex (nouveaut�s OpenGL)
-	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE); //Obligatoire pour macOS
-	glfwWindowHint(GLFW_RESIZABLE, GL_TRUE); //Fen�tre redimensionnable ou non
-
-	glfwGetFramebufferSize(pwindowENGWindow, &iENGScreenWidth, &iENGScreenHeight);
-
-	//Create a windowed mode window and its OpenGL context
-	if (pwindowENGWindow == nullptr) {
-		CException exception(GLFW_WINDOW_CREATION);
-		throw(exception);
-	}
-
-	//Make the window's context current
-	glfwMakeContextCurrent(pwindowENGWindow);
-
-	glewExperimental = GL_TRUE; //utile pour avoir la gestion moderne des pointeurs
-	if (GLEW_OK != glewInit()) {
-		CException exception(GLEW_NOT_INITIALIZE);
-		throw(exception);
-	}
-
 	//Creating shaders use in the engine
 	shaENGCoreShader = CShader("../shaders/core.vert", "../shaders/core.frag");
 	shaENGLightShader = CShader("../shaders/light.vert", "../shaders/light.frag");
@@ -231,8 +227,8 @@ void CEngine::ENGFpsCounterAndLimiter() {
 	dENGDiffTime = dENGCrntTime - dENGPrevTime;
 	uiENGFpsTempCounter++;
 	if (dENGDiffTime >= 1.0 / iENGGetFpsLimit()) {
-		gfENGFpsCounter = ((GLfloat)1.0 / (GLfloat)dENGDiffTime) * uiENGFpsTempCounter;
-		gfENGFrameDelayMS = ((GLfloat)dENGDiffTime / uiENGFpsTempCounter) * 1000;
+		gfENGFpsCounter = static_cast<GLfloat>(1.0) / static_cast<GLfloat>(dENGDiffTime) * uiENGFpsTempCounter;
+		gfENGFrameDelayMS = static_cast<GLfloat>(dENGDiffTime) / uiENGFpsTempCounter * 1000;
 		dENGPrevTime = dENGCrntTime;
 		uiENGFpsTempCounter = 0;
 	}
@@ -250,7 +246,7 @@ void CEngine::ENGFpsCounterAndLimiter() {
 void CEngine::ENGCameraUpdate() {
 	CCamera camera = inpENGInputs.camINPChosenCamera;
 	camera.mat4CAMView = glm::lookAt(camera.vec3CAMCameraPosition, camera.vec3CAMCameraPosition + camera.vec3CAMCameraFront, camera.vec3CAMCameraUp);
-	camera.mat4CAMProjection = glm::perspective(glm::radians(camera.fCAMFovZoom), (float)uiENGWidth / (float)uiENGHeight, 0.1f, 100.f);
+	camera.mat4CAMProjection = glm::perspective(glm::radians(camera.fCAMFovZoom), static_cast<float>(uiENGWidth) / static_cast<float>(uiENGHeight), 0.1f, 100.f);
 	GLint modelLoc = glGetUniformLocation(shaENGCoreShader.Program, "model");
 	GLint viewLoc = glGetUniformLocation(shaENGCoreShader.Program, "view");
 	GLint projLoc = glGetUniformLocation(shaENGCoreShader.Program, "projection");
@@ -360,7 +356,7 @@ void CEngine::ENGLightUpdate() {
 void CEngine::ENGFrameUpdate() {
 	if (uiENGState != 1) { //Penser � rajouter une m�thode pour le changement d'�tat du moteur
 		CException exception(ENGINE_NOT_RUNNING);
-		throw(exception);
+		throw exception;
 	}
 	//Window state update
 	glfwPollEvents();//Poll for and process events
@@ -390,7 +386,7 @@ void CEngine::ENGAddCubeEntity(CCube &cube) {
 void CEngine::ENGAddLightEntity(CLight &light) {
 	//pligENGLightEntitiesList[puiENGNextFreeEntitiesIDs[2]] = light;
 	switch (light.enumLIGType) {
-	case (directional):
+	case directional:
 		pligENGDirectionalLightsList[iENGGetNumberOfEntitiesTypeX(dir_light)] = light;
 		//piENGDirectionalLightsID[iENGNumberDirectionalLights] = light.uiLIGId;
 		ENGIncreaseNumberOfEntities(2, 1);
@@ -398,7 +394,7 @@ void CEngine::ENGAddLightEntity(CLight &light) {
 		iENGNumberDirectionalLights += 1; iENGNumberActiveDirectionalLights += 1;
 		mapStrIntENGNumberOfEachEntities["dir_light"] += 1;
 		break;
-	case (point):
+	case point:
 		pligENGPointLightsList[iENGGetNumberOfEntitiesTypeX(point_light)] = light;
 		//piENGPointLightsID[iENGNumberPointLights] = light.uiLIGId;
 		ENGIncreaseNumberOfEntities(3, 1);
@@ -406,7 +402,7 @@ void CEngine::ENGAddLightEntity(CLight &light) {
 		iENGNumberPointLights += 1; iENGNumberActivePointLights += 1;
 		mapStrIntENGNumberOfEachEntities["point_light"] += 1;
 		break;
-	case (spot):
+	case spot:
 		pligENGSpotLightsList[iENGGetNumberOfEntitiesTypeX(spot_light)] = light;
 		//piENGSpotLightsID[iENGNumberSpotLights] = light.uiLIGId;
 		ENGIncreaseNumberOfEntities(4, 1);
@@ -440,7 +436,7 @@ void CEngine::ENGAddTextureToAllTexturesList(CTexture texture) {
 	}
 	else {
 		CException exception(ENGINE_TEXTURE_LIMIT);
-		throw(exception);
+		throw exception;
 	}
 }
 
@@ -467,32 +463,32 @@ CTexture::~CTexture() {
 void CTexture::TEXSetNumeroTexture(GLuint nr_tex) {
 	guiTEXNumeroTexture = nr_tex;
 }
-GLuint CTexture::guiTEXGetNumeroTexture() {
+GLuint CTexture::guiTEXGetNumeroTexture() const {
 	return guiTEXNumeroTexture;
 }
 
 void CTexture::TEXSetTextureWidth(int width) {
 	iTEXTextureWidth = width;
 }
-int CTexture::iTEXGetTextureWidth() {
+int CTexture::iTEXGetTextureWidth() const {
 	return iTEXTextureWidth;
 }
 void CTexture::TEXSetTextureHeight(int height) {
 	iTEXTextureHeight = height;
 }
-int CTexture::iTEXGetTextureHeight() {
+int CTexture::iTEXGetTextureHeight() const {
 	return iTEXTextureHeight;
 }
 void CTexture::TEXSetNumeroChannels(int nr_chan) {
 	iTEXNumeroChannels = nr_chan;
 }
-int CTexture::iTEXGetNumeroChannels() {
+int CTexture::iTEXGetNumeroChannels() const {
 	return iTEXNumeroChannels;
 }
 void CTexture::TEXSetTransparent(bool transparent) {
 	bTEXTransparent = transparent;
 }
-bool CTexture::bTEXGetTransparent() {
+bool CTexture::bTEXGetTransparent() const {
 	return bTEXTransparent;
 }
 
@@ -510,9 +506,9 @@ void CTexture::TEXBinding(CEngine& engine) {
 	unsigned char* pucTEXImage = stbi_load(filepath.c_str(), &iTEXTextureWidth, &iTEXTextureHeight, &iTEXNumeroChannels, 0);
 	if (!pucTEXImage) {
 		CException exception = CException(ERREUR_LOAD_IMAGE);
-		throw(exception);
+		throw exception;
 	}
-	else if (pucTEXImage) {
+	if (pucTEXImage) {
 		if (bTEXTransparent) {
 			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, iTEXTextureWidth, iTEXTextureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, pucTEXImage);
 		}

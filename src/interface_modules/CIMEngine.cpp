@@ -14,7 +14,7 @@ void CIMEngine::CIMEngineInterfaceModule(CEngine& engine, CEngineInterface& ui) 
     ImGui::SameLine();
     ImGui::SliderInt("h", &ui.iEGIHeight, 480, 1080);
     if (ImGui::SmallButton("Apply new resolution")) {
-        engine.ENGChangeResolution((GLuint)ui.iEGIWidth, (GLuint)ui.iEGIHeight);
+        engine.ENGChangeResolution(static_cast<GLuint>(ui.iEGIWidth), static_cast<GLuint>(ui.iEGIHeight));
     }
     std::string FPS = std::to_string(engine.gfENGFpsCounter);
     std::string ms = std::to_string(engine.gfENGFrameDelayMS);

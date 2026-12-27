@@ -1,36 +1,32 @@
 #include "../../include/interface_modules/CIMMenuBar.h"
 
 #include "imgui.h"
+#include <nfd.h>
 
-static std::string strCIMMenuBarOpenFileDialog(char* filter, HWND owner) {
-    std::wstring src;
-    const std::wstring title = L"Select a File";
-    std::wstring filename(MAX_PATH, L'\0');
+#include <iostream>
+#include <string>
 
-    OPENFILENAMEW ofn = { };
-    ofn.lStructSize = sizeof(ofn);
-    ofn.hwndOwner = owner; //Put NULL
-    ofn.lpstrFilter = L"Textures\0*.png*\0All\0*.*\0";
-    ofn.lpstrFile = &filename[0];  // use the std::wstring buffer directly
-    ofn.nMaxFile = MAX_PATH;
-    ofn.lpstrTitle = title.c_str();
-    ofn.Flags = OFN_DONTADDTORECENT | OFN_FILEMUSTEXIST;
+static std::string strCIMMenuBarOpenFileDialog() {
+    std::string result;
+    if (NFD_Init() != NFD_OKAY) return result;
 
-    if (GetOpenFileNameW(&ofn))
-    {
-        src = filename;    //<----------Save filepath in global variable 
+    nfdu8char_t* path = nullptr;
+    // Aucun filtre : tous les fichiers sont sélectionnables
+    if (NFD_OpenDialogU8(&path, nullptr, 0, nullptr) == NFD_OKAY) {
+        result = path;
+        NFD_FreePathU8(path);
     }
-    
-    std::string converted_string_src(src.begin(), src.end());
-    return converted_string_src;
+
+    NFD_Quit();
+    return result;
 }
 
 //Test menubar + file explorer
-void CIMMenuBar::CIMMenuBarInterfaceModule(CEngine& engine, CEngineInterface& ui) {
+void CIMMenuBar::CIMMenuBarInterfaceModule(CEngineInterface& ui) {
     ImGui::BeginMainMenuBar();
     if (ImGui::BeginMenu("Menu")) {
         if (ImGui::MenuItem("Open file", "Ctrl+O")) {
-            std::string pathFile = strCIMMenuBarOpenFileDialog((char*)"All Files (*.*)\0*.*\0", NULL);
+            std::string pathFile = strCIMMenuBarOpenFileDialog();
             std::cout << "path file : " << pathFile << std::endl;
         }
         ImGui::EndMenu();

@@ -11,7 +11,7 @@ void CIMModels::CIMModelsInterfaceModule(CEngine& engine, CEngineInterface& ui) 
     if (ImGui::SmallButton("Load model")) {
         bLoadFailed = !engine.ENGAddModel(ui.pcEGINewModelPath);
         if (!bLoadFailed) {
-            ui.siEGISelectedModel = (int)engine.modENGModels.size() - 1;
+            ui.siEGISelectedModel = static_cast<int>(engine.modENGModels.size()) - 1;
             ui.siEGISelectedType = 4; //Shown in the "Selected entity" window
         }
     }

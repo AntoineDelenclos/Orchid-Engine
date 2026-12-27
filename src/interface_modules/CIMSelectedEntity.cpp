@@ -5,13 +5,12 @@
 
 //Display informations about selected entity : ID, Position X,Y,Z et texture pour l'instant
 void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngineInterface& ui) {
-    ImGui::Begin("Selected entity"); //Essayer de passer le nom de l'entité
-    //Pour nos différentes entités cubes
+    ImGui::Begin("Selected entity"); //Essayer de passer le nom de l'entitï¿½
+    //Pour nos diffï¿½rentes entitï¿½s cubes
     if (ui.siEGISelectedEntity_cube >= 0 && ui.siEGISelectedType == 0) {
         ImGui::Checkbox("Active", &engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].bENTActive);
         static char nameBuffer[128];
-        strcpy_s(nameBuffer, sizeof(nameBuffer),
-                 engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].strENTName.c_str());
+        std::snprintf(nameBuffer, sizeof(nameBuffer), "%s", engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].strENTName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].strENTName = nameBuffer;
         }
@@ -44,17 +43,17 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
             ui.rdrEGIRender.RDRUpdateCubeBuffer(engine, engine.pcubENGCubeEntitiesList[pos_cub], engine.pcubENGCubeEntitiesList[pos_cub].uiCUBId);
         }
         glm::vec3 cubeRotation = engine.pcubENGCubeEntitiesList[pos_cub].vec3CUBRotation;
-        if (ImGui::SliderFloat3("Rotation (deg)", (float*)&cubeRotation, -180.f, 180.f)) {
+        if (ImGui::SliderFloat3("Rotation (deg)", reinterpret_cast<float*>(&cubeRotation), -180.f, 180.f)) {
             engine.pcubENGCubeEntitiesList[pos_cub].CUBChangeRotation(cubeRotation);
             ui.rdrEGIRender.RDRUpdateCubeBuffer(engine, engine.pcubENGCubeEntitiesList[pos_cub], engine.pcubENGCubeEntitiesList[pos_cub].uiCUBId);
         }
         ImGui::Text("Texture :"); ImGui::SameLine(); //It's also the diffuse map
-        if (ImGui::ImageButton((void*)(intptr_t)(engine.pcubENGCubeEntitiesList[pos_cub].uiENTTextureEngineNumber + 1), ImVec2(SIZE_TEXTURE_INTERFACE, SIZE_TEXTURE_INTERFACE))) {
+        if (ImGui::ImageButton(reinterpret_cast<void*>(static_cast<intptr_t>(engine.pcubENGCubeEntitiesList[pos_cub].uiENTTextureEngineNumber + 1)), ImVec2(SIZE_TEXTURE_INTERFACE, SIZE_TEXTURE_INTERFACE))) {
             CIMTextures::CIMTexturesInterfaceModule(engine, ui);
             engine.pcubENGCubeEntitiesList[pos_cub].uiENTTextureEngineNumber = ui.iEGITextureNumber;
         }
         ImGui::Text("Specular map :"); ImGui::SameLine();
-        if (ImGui::ImageButton((void*)(intptr_t)(engine.pcubENGCubeEntitiesList[pos_cub].uiCUBSpecularTextureEngineNumber + 1), ImVec2(SIZE_TEXTURE_INTERFACE, SIZE_TEXTURE_INTERFACE))) {
+        if (ImGui::ImageButton(reinterpret_cast<void*>(static_cast<intptr_t>(engine.pcubENGCubeEntitiesList[pos_cub].uiCUBSpecularTextureEngineNumber + 1)), ImVec2(SIZE_TEXTURE_INTERFACE, SIZE_TEXTURE_INTERFACE))) {
             CIMTextures::CIMTexturesInterfaceModule(engine, ui);
             std::cout << "actuel = " << engine.pcubENGCubeEntitiesList[pos_cub].uiCUBSpecularTextureEngineNumber << std::endl;
             engine.pcubENGCubeEntitiesList[pos_cub].uiCUBSpecularTextureEngineNumber = ui.iEGITextureNumber;
@@ -65,8 +64,7 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
     if (ui.siEGISelectedEntity_dir_light >= 0 && ui.siEGISelectedType == 1) {
         ImGui::Checkbox("Active", &engine.pligENGDirectionalLightsList[ui.siEGISelectedEntity_dir_light].bENTActive);
         static char nameBuffer[128];
-        strcpy_s(nameBuffer, sizeof(nameBuffer),
-                 engine.pligENGDirectionalLightsList[ui.siEGISelectedEntity_dir_light].strENTName.c_str());
+        std::snprintf(nameBuffer, sizeof(nameBuffer), "%s", engine.pligENGDirectionalLightsList[ui.siEGISelectedEntity_dir_light].strENTName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             engine.pligENGDirectionalLightsList[ui.siEGISelectedEntity_dir_light].strENTName = nameBuffer;
         }
@@ -111,8 +109,7 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
     if (ui.siEGISelectedEntity_point_light >= 0 && ui.siEGISelectedType == 2) {
         ImGui::Checkbox("Active", &engine.pligENGPointLightsList[ui.siEGISelectedEntity_point_light].bENTActive);
         static char nameBuffer[128];
-        strcpy_s(nameBuffer, sizeof(nameBuffer),
-                 engine.pligENGPointLightsList[ui.siEGISelectedEntity_point_light].strENTName.c_str());
+        std::snprintf(nameBuffer, sizeof(nameBuffer), "%s", engine.pligENGPointLightsList[ui.siEGISelectedEntity_point_light].strENTName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             engine.pligENGPointLightsList[ui.siEGISelectedEntity_point_light].strENTName = nameBuffer;
         }
@@ -156,8 +153,7 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
     if (ui.siEGISelectedEntity_spot_light >= 0 && ui.siEGISelectedType == 3) {
         ImGui::Checkbox("Active", &engine.pligENGSpotLightsList[ui.siEGISelectedEntity_spot_light].bENTActive);
         static char nameBuffer[128];
-        strcpy_s(nameBuffer, sizeof(nameBuffer),
-                 engine.pligENGSpotLightsList[ui.siEGISelectedEntity_spot_light].strENTName.c_str());
+        std::snprintf(nameBuffer, sizeof(nameBuffer), "%s", engine.pligENGSpotLightsList[ui.siEGISelectedEntity_spot_light].strENTName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             engine.pligENGSpotLightsList[ui.siEGISelectedEntity_spot_light].strENTName = nameBuffer;
         }
@@ -200,26 +196,26 @@ void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngin
         ImGui::SliderFloat("Diffuse Strength", &engine.pligENGSpotLightsList[pos_lig].gfLIGDiffuseStrength, 0.f, 1.f);
         ImGui::SliderFloat("Specular Strength", &engine.pligENGSpotLightsList[pos_lig].gfLIGSpecularStrength, 0.f, 256.f);
     }
-    //Cas d'un modèle 3D custom (chargé depuis la fenêtre "Models")
-    if (ui.siEGISelectedModel >= 0 && ui.siEGISelectedModel < (int)engine.modENGModels.size() && ui.siEGISelectedType == 4) {
+    //Cas d'un modele 3D custom (charge depuis la fenetre "Models")
+    if (ui.siEGISelectedModel >= 0 && ui.siEGISelectedModel < static_cast<int>(engine.modENGModels.size()) && ui.siEGISelectedType == 4) {
         CModel& model = engine.modENGModels[ui.siEGISelectedModel];
         ImGui::Checkbox("Active", &model.bMODActive);
         char nameBuffer[128];
-        strcpy_s(nameBuffer, sizeof(nameBuffer), model.strMODName.c_str());
+        std::snprintf(nameBuffer, sizeof(nameBuffer), "%s", model.strMODName.c_str());
         if (ImGui::InputText("Name", nameBuffer, sizeof(nameBuffer))) {
             model.strMODName = nameBuffer;
         }
         ImGui::Text("File : %s", model.strMODPath.c_str());
-        ImGui::Text("Meshes : %d", (int)model.meshes.size());
-        ImGui::SliderFloat3("Position", (float*)&model.vec3MODPosition, -10.f, 10.f);
-        ImGui::SliderFloat3("Rotation (deg)", (float*)&model.vec3MODRotation, -180.f, 180.f);
+        ImGui::Text("Meshes : %d", static_cast<int>(model.meshes.size()));
+        ImGui::SliderFloat3("Position", reinterpret_cast<float*>(&model.vec3MODPosition), -10.f, 10.f);
+        ImGui::SliderFloat3("Rotation (deg)", reinterpret_cast<float*>(&model.vec3MODRotation), -180.f, 180.f);
         ImGui::SliderFloat("Scale", &model.fMODScale, 0.01f, 10.f);
         if (ImGui::SmallButton("Reset transform")) {
             model.vec3MODPosition = glm::vec3(0.0f);
             model.vec3MODRotation = glm::vec3(0.0f);
             model.fMODScale = 1.0f;
         }
-        ImGui::SliderFloat3("Ambient", (float*)&model.vec3MODAmbient, 0.f, 1.f);
+        ImGui::SliderFloat3("Ambient", reinterpret_cast<float*>(&model.vec3MODAmbient), 0.f, 1.f);
         ImGui::SliderFloat("Shininess", &model.fMODShininess, 0.f, 1.f);
         ImGui::SliderFloat("Transparency", &model.fMODTransparency, 0.f, 1.f);
     }

@@ -6,9 +6,9 @@ CEntity::CEntity() {
 	uiENTId = 0;
 	strENTName = "##";
 	vec3ENTWorldPosition = glm::vec3(0.0f);
-	pcENTVertexShaderName = NULL;
-	pcENTFragmentShaderName = NULL;
-	pgfENTVertices = NULL;
+	pcENTVertexShaderName = nullptr;
+	pcENTFragmentShaderName = nullptr;
+	pgfENTVertices = nullptr;
 	uiENTVerticesSize = 0;
 }
 
@@ -22,13 +22,15 @@ CEntity::CEntity(entity_type_enum type, unsigned int id, glm::vec3 position, con
 		strENTName = "Face " + std::to_string(id);
 	case cube:
 		strENTName = "Cube " + std::to_string(id);
-		pgfENTVertices = (GLfloat*)cubeVertices();
+		pgfENTVertices = cubeVertices();
 	case polyhedron:
 		strENTName = "Polyhedron " + std::to_string(id);
 	case dir_light:
 		strENTName = "Light " + std::to_string(id);
 	case camera:
 		strENTName = "Camera " + std::to_string(id);
+	default:
+		break;
 	}
 	vec3ENTWorldPosition = position;
 	pcENTVertexShaderName = vsFile;
@@ -49,11 +51,10 @@ CEntity::CEntity(entity_type_enum type, unsigned int id, glm::vec3 position, con
 CEntity::CEntity(entity_type_enum type, unsigned int id, glm::vec3 position, const char* vsFile, const char* fragFile, int texture_number) {
 	enumENTType = type;
 	uiENTId = id;
-	GLfloat* temp_vertices = nullptr;
 	if (type == cube) {
 		std::cout << "c'est un cube" << std::endl;
 		strENTName = "Cube " + std::to_string(id);
-		temp_vertices = new (GLfloat[288]);
+		GLfloat* temp_vertices = new (GLfloat[288]);
 		for (int i = 0; i < 288; i++) {
 			temp_vertices[i] = cubeVertices()[i];
 		}
@@ -157,7 +158,7 @@ unsigned int CEntity::uiENTGetVerticesSize() {
 	return uiENTVerticesSize;
 }
 
-//Déplace le cube en temps réel
+//Dï¿½place le cube en temps rï¿½el
 void CEntity::ENTChangeWorldPosition(glm::vec3 new_position) {
 	vec3ENTWorldPosition = new_position;
 	switch (enumENTType) {
@@ -189,7 +190,7 @@ void CEntity::ENTChangeWorldPosition(glm::vec3 new_position) {
 	}
 }
 
-//Scale la taille de l'entité en temps réel
+//Scale la taille de l'entitï¿½ en temps rï¿½el
 void CEntity::ENTScaleEntitySize(GLfloat ratio) {
 	switch (enumENTType) {
 	case cube:
@@ -219,6 +220,6 @@ void CEntity::ENTScaleEntitySize(GLfloat ratio) {
 	}
 }
 
-void CEntity::ENTNormalVectorCalculation() { //Utile pour le calcul de la lumière
+void CEntity::ENTNormalVectorCalculation() { //Utile pour le calcul de la lumiï¿½re
 	//for (int)
 }
