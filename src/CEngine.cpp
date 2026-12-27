@@ -11,7 +11,7 @@ CEngine::CEngine() {
 	if (!glfwInit()) {
 		std::cout << "erreur initialisation" << std::endl;
 		CException exception(GLFW_INIT_ERREUR);
-		throw(exception);
+		throw exception;
 	}
 
 	//OpenGL version 4.1 to be compatible with MacOS (last version supported):
@@ -27,7 +27,7 @@ CEngine::CEngine() {
 	pwindowENGWindow = glfwCreateWindow(uiENGWidth, uiENGHeight, "OrchidEngine", nullptr, nullptr);
 	if (pwindowENGWindow == nullptr) {
 		CException exception(GLFW_WINDOW_CREATION);
-		throw(exception);
+		throw exception;
 	}
 	glfwMakeContextCurrent(pwindowENGWindow);
 	pmonitorENGMonitor = glfwGetPrimaryMonitor();
@@ -35,7 +35,7 @@ CEngine::CEngine() {
 	glewExperimental = GL_TRUE;
 	if (GLEW_OK != glewInit()) {
 		CException exception(GLEW_NOT_INITIALIZE);
-		throw(exception);
+		throw exception;
 	}
 
 	glfwGetFramebufferSize(pwindowENGWindow, &iENGScreenWidth, &iENGScreenHeight);
@@ -227,8 +227,8 @@ void CEngine::ENGFpsCounterAndLimiter() {
 	dENGDiffTime = dENGCrntTime - dENGPrevTime;
 	uiENGFpsTempCounter++;
 	if (dENGDiffTime >= 1.0 / iENGGetFpsLimit()) {
-		gfENGFpsCounter = ((GLfloat)1.0 / (GLfloat)dENGDiffTime) * uiENGFpsTempCounter;
-		gfENGFrameDelayMS = ((GLfloat)dENGDiffTime / uiENGFpsTempCounter) * 1000;
+		gfENGFpsCounter = (GLfloat)1.0 / (GLfloat)dENGDiffTime * uiENGFpsTempCounter;
+		gfENGFrameDelayMS = (GLfloat)dENGDiffTime / uiENGFpsTempCounter * 1000;
 		dENGPrevTime = dENGCrntTime;
 		uiENGFpsTempCounter = 0;
 	}
@@ -356,7 +356,7 @@ void CEngine::ENGLightUpdate() {
 void CEngine::ENGFrameUpdate() {
 	if (uiENGState != 1) { //Penser � rajouter une m�thode pour le changement d'�tat du moteur
 		CException exception(ENGINE_NOT_RUNNING);
-		throw(exception);
+		throw exception;
 	}
 	//Window state update
 	glfwPollEvents();//Poll for and process events
@@ -386,7 +386,7 @@ void CEngine::ENGAddCubeEntity(CCube &cube) {
 void CEngine::ENGAddLightEntity(CLight &light) {
 	//pligENGLightEntitiesList[puiENGNextFreeEntitiesIDs[2]] = light;
 	switch (light.enumLIGType) {
-	case (directional):
+	case directional:
 		pligENGDirectionalLightsList[iENGGetNumberOfEntitiesTypeX(dir_light)] = light;
 		//piENGDirectionalLightsID[iENGNumberDirectionalLights] = light.uiLIGId;
 		ENGIncreaseNumberOfEntities(2, 1);
@@ -394,7 +394,7 @@ void CEngine::ENGAddLightEntity(CLight &light) {
 		iENGNumberDirectionalLights += 1; iENGNumberActiveDirectionalLights += 1;
 		mapStrIntENGNumberOfEachEntities["dir_light"] += 1;
 		break;
-	case (point):
+	case point:
 		pligENGPointLightsList[iENGGetNumberOfEntitiesTypeX(point_light)] = light;
 		//piENGPointLightsID[iENGNumberPointLights] = light.uiLIGId;
 		ENGIncreaseNumberOfEntities(3, 1);
@@ -402,7 +402,7 @@ void CEngine::ENGAddLightEntity(CLight &light) {
 		iENGNumberPointLights += 1; iENGNumberActivePointLights += 1;
 		mapStrIntENGNumberOfEachEntities["point_light"] += 1;
 		break;
-	case (spot):
+	case spot:
 		pligENGSpotLightsList[iENGGetNumberOfEntitiesTypeX(spot_light)] = light;
 		//piENGSpotLightsID[iENGNumberSpotLights] = light.uiLIGId;
 		ENGIncreaseNumberOfEntities(4, 1);
@@ -436,7 +436,7 @@ void CEngine::ENGAddTextureToAllTexturesList(CTexture texture) {
 	}
 	else {
 		CException exception(ENGINE_TEXTURE_LIMIT);
-		throw(exception);
+		throw exception;
 	}
 }
 
@@ -506,9 +506,9 @@ void CTexture::TEXBinding(CEngine& engine) {
 	unsigned char* pucTEXImage = stbi_load(filepath.c_str(), &iTEXTextureWidth, &iTEXTextureHeight, &iTEXNumeroChannels, 0);
 	if (!pucTEXImage) {
 		CException exception = CException(ERREUR_LOAD_IMAGE);
-		throw(exception);
+		throw exception;
 	}
-	else if (pucTEXImage) {
+	if (pucTEXImage) {
 		if (bTEXTransparent) {
 			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, iTEXTextureWidth, iTEXTextureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, pucTEXImage);
 		}

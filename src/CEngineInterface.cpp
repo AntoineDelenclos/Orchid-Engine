@@ -80,7 +80,7 @@ CEngineInterface::CEngineInterface(CEngine &engine) {
 }
 
 CEngineInterface::~CEngineInterface() {
-    //EXIT IMGUI
+    //EXIT ImGui
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
     ImPlot::DestroyContext();
@@ -105,17 +105,17 @@ void CEngineInterface::EGIFullscreenUpdate(CEngine &engine) {
     if (bEGIFullscreen == false) {
         int monitorXPos; int monitorYPos; int monitorWidth; int monitorHeight;
         glfwGetMonitorWorkarea(engine.pmonitorENGMonitor, &monitorXPos, &monitorYPos, &monitorWidth, &monitorHeight);
-        glfwSetWindowMonitor(engine.pwindowENGWindow, NULL, 20, 20, monitorWidth, monitorHeight, 0);
+        glfwSetWindowMonitor(engine.pwindowENGWindow, nullptr, 20, 20, monitorWidth, monitorHeight, 0);
     }
     else {
         glfwSetWindowMonitor(engine.pwindowENGWindow, engine.pmonitorENGMonitor, 0, 0, engine.uiENGWidth, engine.uiENGHeight, 0);
-        glfwSwapInterval(0); //D�sactive le VSync
+        glfwSwapInterval(0); //Desactive le VSync
     }
 
     bEGIFullscreenPrev = bEGIFullscreen;
 }
 
-//Fonction � compl�ter notamment avec les wireframe et le fullscreen car les laisser dans l'interface est moins logique
+//Fonction a completer notamment avec les wireframe et le fullscreen car les laisser dans l'interface est moins logique
 void CEngineInterface::EGIInterfaceToEngine(CEngine &engine) {
     engine.ENGSetFpsLimit(iEGIFpsLimiter);
 }
@@ -155,7 +155,7 @@ void CEngineInterface::EGIUpdate(CEngine &engine) {
 //Framebuffer window module
 void CEngineInterface::EGIFramebufferModule(CEngine& engine, GLuint texture) {
     ImGui::Begin("Framebuffer window"); {
-        //ImGui::BeginChild("Framebuffer child"); //Using a child will auto fill the window
+        //ImGui::BeginChild("Framebuffer child"); //Using a child will autofill the window
         ImVec2 wSize = ImGui::GetWindowSize();
         //ImGui::Text("test");
         ImGui::Image((ImTextureID)texture, ImVec2(engine.iENGScreenWidth, engine.iENGScreenHeight), ImVec2(0, 1), ImVec2(1, 0));

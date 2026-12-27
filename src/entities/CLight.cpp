@@ -6,9 +6,9 @@ CLight::CLight() {
 	bENTActive = true;
 	strENTName = "##";
 	vec3ENTWorldPosition = glm::vec3(0.0f);
-	pcENTVertexShaderName = NULL;
-	pcENTFragmentShaderName = NULL;
-	pgfENTVertices = NULL;
+	pcENTVertexShaderName = nullptr;
+	pcENTFragmentShaderName = nullptr;
+	pgfENTVertices = nullptr;
 	uiENTVerticesSize = 0;
 	uiENTTextureEngineNumber = 0;
 	uiLIGId = 0;
@@ -27,13 +27,12 @@ CLight::CLight() {
 //Directional lights
 CLight::CLight(light_type_enum type, unsigned int id_global, unsigned int id_light, glm::vec3 position, glm::vec3 direction, GLfloat* light_color, GLfloat ambient, GLfloat diffuse, GLfloat specular, const char* vsFile, const char* fragFile, int texture_number) {
 	enumENTType = dir_light;
-	enumLIGType = type; //Doit être égal à directional
+	enumLIGType = type; //Doit ï¿½tre ï¿½gal ï¿½ directional
 	uiENTId = id_global;
 	uiLIGId = id_light;
 	bENTActive = true;
 	strENTName = "Directional Light " + std::to_string(id_light);
-	GLfloat* temp_vertices = nullptr;
-	temp_vertices = new (GLfloat[180]);
+	GLfloat* temp_vertices = new (GLfloat[180]);
 	for (int i = 0; i < 180; i++) {
 		temp_vertices[i] = lightVertices()[i];
 	}
@@ -59,13 +58,12 @@ CLight::CLight(light_type_enum type, unsigned int id_global, unsigned int id_lig
 //Point lights
 CLight::CLight(light_type_enum type, unsigned int id_global, unsigned int id_light, glm::vec3 position, GLfloat* light_color, float constant, float linear, float quadratic, GLfloat ambient, GLfloat diffuse, GLfloat specular, const char* vsFile, const char* fragFile, int texture_number) {
 	enumENTType = point_light;
-	enumLIGType = type; //Doit être égal à point
+	enumLIGType = type; //Doit ï¿½tre ï¿½gal ï¿½ point
 	uiENTId = id_global;
 	uiLIGId = id_light;
 	bENTActive = true;
 	strENTName = "Point Light " + std::to_string(id_light);
-	GLfloat* temp_vertices = nullptr;
-	temp_vertices = new (GLfloat[180]);
+	GLfloat* temp_vertices = new (GLfloat[180]);
 	for (int i = 0; i < 180; i++) {
 		temp_vertices[i] = lightVertices()[i];
 	}
@@ -93,13 +91,12 @@ CLight::CLight(light_type_enum type, unsigned int id_global, unsigned int id_lig
 //Spotlights
 CLight::CLight(light_type_enum type, unsigned int id_global, unsigned int id_light, glm::vec3 position, glm::vec3 direction, float innercutoff, float outercutoff, GLfloat* light_color, GLfloat ambient, GLfloat diffuse, GLfloat specular, const char* vsFile, const char* fragFile, int texture_number) {
 	enumENTType = spot_light;
-	enumLIGType = type; //Doit être égal à spot
+	enumLIGType = type; //Doit ï¿½tre ï¿½gal ï¿½ spot
 	uiENTId = id_global;
 	uiLIGId = id_light;
 	bENTActive = true;
 	strENTName = "Spot Light " + std::to_string(id_light);
-	GLfloat* temp_vertices = nullptr;
-	temp_vertices = new (GLfloat[180]);
+	GLfloat* temp_vertices = new (GLfloat[180]);
 	for (int i = 0; i < 180; i++) {
 		temp_vertices[i] = lightVertices()[i];
 	}
@@ -137,7 +134,7 @@ void CLight::LIGFirstTimeSetVerticesPosition() {
 void CLight::LIGChangeWorldPosition(glm::vec3 new_position) {
 	for (int sommet = 0; sommet < 36; sommet++) {
 		for (int axe = 0; axe < 3; axe++) {
-			pgfLIGVertices[5 * sommet + axe] += (new_position[axe] - vec3ENTWorldPosition[axe]);
+			pgfLIGVertices[5 * sommet + axe] += new_position[axe] - vec3ENTWorldPosition[axe];
 		}
 	}
 	vec3ENTWorldPosition = new_position;

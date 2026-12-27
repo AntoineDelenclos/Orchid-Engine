@@ -130,7 +130,7 @@ int main() {
     unsigned int textureColorbuffer;
     glGenTextures(1, &textureColorbuffer);
     glBindTexture(GL_TEXTURE_2D, textureColorbuffer);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, engine.uiENGWidth, engine.uiENGHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, engine.uiENGWidth, engine.uiENGHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, nullptr);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glBindTexture(GL_TEXTURE_2D, 0);
@@ -144,7 +144,7 @@ int main() {
     // now that we actually created the framebuffer and added all attachments we want to check if it is actually complete now
     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
         CException exception(FRAMEBUFFER_INCOMPLETE);
-        throw(exception);
+        throw exception;
     }
     glBindFramebuffer(GL_FRAMEBUFFER, 0); //Unbind the framebuffer
 
@@ -211,7 +211,7 @@ int main() {
         //GLuint TOF;
         glGenTextures(1, &engine.framebuffer_texture);
         glBindTexture(GL_TEXTURE_2D, engine.framebuffer_texture);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 400, 300, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 400, 300, 0, GL_RGB, GL_UNSIGNED_BYTE, nullptr);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
@@ -229,8 +229,8 @@ int main() {
         engine.ENGFrameUpdate(); //Contains glfwPollEvents()
 
         //Penser à bien mettre cette fonction dans CEngine car sinon le moteur ne va pas se limiter à un certain nombre de FPS
-        if ( (1000.0 / engine.iENGGetFpsLimit()) > (1000*engine.dENGDiffTime) ){
-            std::this_thread::sleep_for(std::chrono::milliseconds((1000 / engine.iENGGetFpsLimit()) - (unsigned int)(1000 * engine.dENGDiffTime)));
+        if ( 1000.0 / engine.iENGGetFpsLimit() > (1000*engine.dENGDiffTime) ){
+            std::this_thread::sleep_for(std::chrono::milliseconds(1000 / engine.iENGGetFpsLimit() - (unsigned int)(1000 * engine.dENGDiffTime)));
         }
         nb_frames++;
     }

@@ -23,7 +23,6 @@
 class CEngine;
 
 class CInputs {
-private:
 public:
 	glm::mat4 mat4INPMovement;
 	std::string strINPKeyBindsPathFile;

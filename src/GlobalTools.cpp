@@ -8,8 +8,8 @@ int LengthString(char* str) {
     return i;
 }
 
-char* FusionStrings(char* str1, char* str2){ //On pourrait penser à ajouter un mode qui permettrai soit de faire une fusion par recopie ou bien une fusion avec écrasement des anciennes str
-    char* str_fusion = NULL;
+char* FusionStrings(char* str1, char* str2){ //On pourrait penser ï¿½ ajouter un mode qui permettrai soit de faire une fusion par recopie ou bien une fusion avec ï¿½crasement des anciennes str
+    char* str_fusion = nullptr;
     int taille1 = LengthString(str1);
     int taille2 = LengthString(str2);
     str_fusion = (char*)malloc(sizeof(char) * (taille1 + taille2 + 1));
@@ -45,7 +45,7 @@ int ConvertStringToInt(char* str) {
 }
 
 char* ConvertIntToString(int entier) {
-    char* str = NULL;
+    char* str = nullptr;
     int puissance = 0;
     int temp_entier = entier;
     int entier_convert = 0;
@@ -55,7 +55,7 @@ char* ConvertIntToString(int entier) {
     }//Ici on a donc la plus grande puissance de 10 de l'entier
 
     int diviseur = (int)(pow(10, puissance)); //1,10,100,1000,...
-    str = (char*)malloc(sizeof(char) * (puissance + 2)); //Puissance + 1 pour avoir les unités et + 1 encore pour le '\0'
+    str = (char*)malloc(sizeof(char) * (puissance + 2)); //Puissance + 1 pour avoir les unitï¿½s et + 1 encore pour le '\0'
     for (int i = 0; i < puissance + 1; i++) {
         entier_convert = entier / diviseur; //On a donc l'entier qui multiplie le diviseur actuel. Pour 3318 on aura 3 puis 3 puis 1 et enfin 8
         str[i] = entier_convert + 48; //Conversion dans la table ASCII
@@ -68,7 +68,7 @@ char* ConvertIntToString(int entier) {
 
 //Fonctionne pas
 char* ConvertToLowerCase(char* str) {
-    if (str == NULL) {
+    if (str == nullptr) {
         CException exception(CHAINE_CARACTERES_NULLE);
         throw(exception);
     }
@@ -84,7 +84,7 @@ char* ConvertToLowerCase(char* str) {
 
 //Fonctionne pas
 char* ConvertToUpperCase(char* str) {
-    if (str == NULL) {
+    if (str == nullptr) {
         CException exception(CHAINE_CARACTERES_NULLE);
         throw(exception);
     }
@@ -174,11 +174,11 @@ glm::vec3 NormalizeVector(glm::vec3 vector) {
     return normalized;
 }
 
-//La matrice représente les coordonnées des 3 points du triangle dans un espace en 3D
+//La matrice reprï¿½sente les coordonnï¿½es des 3 points du triangle dans un espace en 3D
 glm::vec3 vec3TriangleNormalVector(glm::mat3 matrice) {
     glm::vec3 directorVec_1;
     glm::vec3 directorVec_2;
-    //Logiquement les vecteurs directeurs du triangle ne devraient jamais être colinéaires entre eux car c'est un triangle CQFD
+    //Logiquement les vecteurs directeurs du triangle ne devraient jamais ï¿½tre colinï¿½aires entre eux car c'est un triangle CQFD
     for (int i = 0; i < 3; i++) {
         directorVec_1[i] = matrice[1][i] - matrice[0][i];
         directorVec_2[i] = matrice[2][i] - matrice[0][i];
@@ -226,7 +226,7 @@ glm::vec4 vec4HexToRGBAColor(std::string hex_code) {
 
 //////////////////////////// OLD MAIN FUNCTIONS /////////////////////////////////
 
-//Va permettre d'avoir le nombre à ajouter dans les textures coords
+//Va permettre d'avoir le nombre ï¿½ ajouter dans les textures coords
 unsigned int iEntierParcourtTexture(unsigned int nombre_sous_textures) {
     unsigned int entier_parcourt = 0;
     entier_parcourt = (unsigned int)sqrt(nombre_sous_textures);
@@ -236,13 +236,13 @@ unsigned int iEntierParcourtTexture(unsigned int nombre_sous_textures) {
     return entier_parcourt;
 }
 
-float* texture_cube(unsigned int numero_texture, unsigned int entier_parcourt) { //On parcourt les textures de gauche à droite puis de haut en bas
+float* texture_cube(unsigned int numero_texture, unsigned int entier_parcourt) { //On parcourt les textures de gauche ï¿½ droite puis de haut en bas
     if ((numero_texture < 0) || (numero_texture > (entier_parcourt * entier_parcourt))) {
         CException exception(NUMERO_TEXTURE_IMPOSSIBLE);
         throw(exception);
     }
 
-    float* vertex = NULL;
+    float* vertex = nullptr;
     vertex = (float*)malloc(sizeof(float) * 12);
 
     unsigned int ligne = 0;

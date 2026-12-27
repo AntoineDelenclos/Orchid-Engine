@@ -6,9 +6,9 @@ CCube::CCube() {
 	uiENTId = 0;
 	strENTName = "##";
 	vec3ENTWorldPosition = glm::vec3(0.0f);
-	pcENTVertexShaderName = NULL;
-	pcENTFragmentShaderName = NULL;
-	pgfENTVertices = NULL;
+	pcENTVertexShaderName = nullptr;
+	pcENTFragmentShaderName = nullptr;
+	pgfENTVertices = nullptr;
 	uiENTVerticesSize = 0;
 	bENTActive = false;
 	uiENTTextureEngineNumber = 0;
@@ -31,8 +31,7 @@ CCube::CCube(unsigned int id_global, unsigned int id_cube, glm::vec3 position, c
 	uiCUBId = id_cube;
 	bENTActive = true;
 	strENTName = "Cube " + std::to_string(id_cube);
-	GLfloat* temp_vertices = nullptr;
-	temp_vertices = new (GLfloat[288]);
+	GLfloat* temp_vertices = new (GLfloat[288]);
 	for (int i = 0; i < 288; i++) {
 		temp_vertices[i] = cubeVertices()[i];
 	}
@@ -60,9 +59,8 @@ CCube::CCube(unsigned int id_global, unsigned int id_cube, glm::vec3 position, c
 	uiENTId = id_global;
 	uiCUBId = id_cube;
 	bENTActive = true;
-	GLfloat* temp_vertices = nullptr;
 	strENTName = "Cube " + std::to_string(id_cube);
-	temp_vertices = new (GLfloat[288]);
+	GLfloat* temp_vertices = new (GLfloat[288]);
 	for (int i = 0; i < 288; i++) {
 		temp_vertices[i] = cubeVertices()[i];
 	}
@@ -94,7 +92,7 @@ unsigned int CCube::uiCUBGetVerticesSize() {
 	return uiCUBVerticesSize;
 }
 
-void CCube::CUBNormalVectorCalculation() { //Utile pour le calcul de la lumière
+void CCube::CUBNormalVectorCalculation() { //Utile pour le calcul de la lumiï¿½re
 	//for (int)
 }
 
@@ -110,11 +108,11 @@ void CCube::CUBFirstTimeSetVerticesPosition() {
 	}
 }
 
-//Déplace le cube en temps réel
+//Deplace le cube en temps reel
 void CCube::CUBChangeWorldPosition(glm::vec3 new_position) {
 	for (int sommet = 0; sommet < 36; sommet++) {
 		for (int axe = 0; axe < 3; axe++) {
-			pgfCUBVertices[8 * sommet + axe] += (new_position[axe] - vec3ENTWorldPosition[axe]);
+			pgfCUBVertices[8 * sommet + axe] += new_position[axe] - vec3ENTWorldPosition[axe];
 		}
 	}
 	vec3ENTWorldPosition = new_position;
@@ -134,7 +132,7 @@ void CCube::CUBRebuildSummit(int summit) {
 	}
 }
 
-//Scale la taille de l'entité en temps réel
+//Scale la taille de l'entitï¿½ en temps rï¿½el
 void CCube::CUBScaleEntitySize(GLfloat ratio) {
 	gfCUBScaleRatio = ratio;
 	for (int summit = 0; summit < 36; summit++) {

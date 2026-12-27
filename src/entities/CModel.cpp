@@ -4,7 +4,7 @@ CModel::CModel(std::string const& path, bool gamma) : gammaCorrection(gamma)
 {
     strMODPath = path;
     size_t nameStart = path.find_last_of("/\\");
-    strMODName = (nameStart == std::string::npos) ? path : path.substr(nameStart + 1);
+    strMODName = nameStart == std::string::npos ? path : path.substr(nameStart + 1);
     bMODActive = true;
     vec3MODPosition = glm::vec3(0.0f);
     vec3MODRotation = glm::vec3(0.0f);
