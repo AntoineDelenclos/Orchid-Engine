@@ -29,7 +29,7 @@ public:
 
 	const char* pcENTVertexShaderName; //Nom du fichier, par exemple : "core.vert"
 	const char* pcENTFragmentShaderName;
-    GLfloat* pgfENTVertices;
+	GLfloat* pgfENTVertices;
     unsigned int uiENTVerticesSize; 
 
     //On peut stocker le numero de la texture dans l'ensemble des textures ? Et si on fait une liste selectionnable si des textures
@@ -37,11 +37,11 @@ public:
     unsigned int uiENTTextureEngineNumber;
     //Peut etre stocker l'adresse du VAO ou bien sa position dans le VAO/VBO (vbo plutot) et ensuite modifier le vbo avec glBufferSubData par exemple
     //Les vertices d'un cube de base
-    static const GLfloat* cubeVertices() {
-        //Par défaut dans OpenGL les valeurs de l'écran vont de -1 à 1
-        static const GLfloat cVer[288] = { //Perspective projection Définition d'un cube
+    static GLfloat* cubeVertices() {
+        //Par defaut dans OpenGL les valeurs de l'ecran vont de -1 a 1
+        static GLfloat cVer[288] = { //Perspective projection Definition d'un cube
             //Positions           //Texture Coords    //Normal
-            //Page 8 du carnet contient la référence des faces.
+            //Page 8 du carnet contient la reference des faces.
             //Face 4
             -0.1f, -0.1f, -0.1f,  0.0f, 0.0f,  0.0f, 0.0f, -1.0f, //All normals goes to zero at initializing
             0.1f, -0.1f, -0.1f,  1.0f, 0.0f,  0.0f, 0.0f, -1.0f,

@@ -35,11 +35,11 @@ class CException {
 private:
 	unsigned int uiEXCValeur;
 public:
-	CException(); //Constructeur par défaut
+	CException(); //Constructeur par dï¿½faut
 	CException(unsigned int valeur);
-	~CException(); //Destructeur par défaut
+	~CException(); //Destructeur par dï¿½faut
 
 	unsigned int uiEXCLireValeur();
 	void EXCModfierValeur(unsigned int new_valeur);
-	void EXCAfficherMessage(unsigned int uiEXCValeur);
+	void EXCAfficherMessage();
 };

@@ -56,7 +56,7 @@ int main() {
     CCube testCube_1 = CCube(engine.uiENGGetNextFreeGlobalID(), engine.uiENGGetNextFreeEntityID(cube), Position_nulle, "../shaders/core.vert", "../shaders/core.frag", 2);
     testCube_1.CUBFirstTimeSetVerticesPosition();
     testCube_1.CUBScaleEntitySize(1.f);
-    render.RDRCreateMandatoryForCube(engine, testCube_1, testCube_1.uiCUBId); //Ici le numero correspond au numero de l'entité et donc de la paire (VAO,VBO)
+    render.RDRCreateMandatoryForCube(engine, testCube_1, testCube_1.uiCUBId); //Ici le numero correspond au numero de l'entité et donc de la paire (VAO, VBO)
     //engine.ENGAddCubeEntity(testCube_1);
 
     CCube testCube_2 = CCube(engine.uiENGGetNextFreeGlobalID(), engine.uiENGGetNextFreeEntityID(cube) , Position_test_1, "../shaders/core.vert", "../shaders/core.frag", 1); //Le dernier numéro correspond aux textures bind dans le moteur
@@ -230,7 +230,7 @@ int main() {
 
         //Penser à bien mettre cette fonction dans CEngine car sinon le moteur ne va pas se limiter à un certain nombre de FPS
         if ( 1000.0 / engine.iENGGetFpsLimit() > (1000*engine.dENGDiffTime) ){
-            std::this_thread::sleep_for(std::chrono::milliseconds(1000 / engine.iENGGetFpsLimit() - (unsigned int)(1000 * engine.dENGDiffTime)));
+            std::this_thread::sleep_for(std::chrono::milliseconds(1000 / engine.iENGGetFpsLimit() - static_cast<unsigned int>(1000 * engine.dENGDiffTime)));
         }
         nb_frames++;
     }

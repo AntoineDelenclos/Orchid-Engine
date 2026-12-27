@@ -144,7 +144,7 @@ void CEngineInterface::EGIUpdate(CEngine &engine) {
     CIMNewEntity::CIMNewEntityInterfaceModule(engine, *this);
     CIMModels::CIMModelsInterfaceModule(engine, *this);
 
-    CIMMenuBar::CIMMenuBarInterfaceModule(engine, *this);
+    CIMMenuBar::CIMMenuBarInterfaceModule(*this);
 
     EGIWireframeUpdate();
     EGIFullscreenUpdate(engine);

@@ -157,7 +157,7 @@ void CIMEntitiesLists::CIMEntitiesListsInterfaceModule(CEngine& engine, CEngineI
     }    
     std::string strHeaderModel = "Model entities (" + std::to_string(engine.modENGModels.size()) + ")";
     if (ImGui::CollapsingHeader(strHeaderModel.c_str(), ImGuiTreeNodeFlags_DefaultOpen)) {
-        int draw_lines_model = (int)engine.modENGModels.size();
+        int draw_lines_model = static_cast<int>(engine.modENGModels.size());
         static int max_height_in_lines_model = 5;
         ImGui::SetNextItemWidth(ImGui::GetFontSize() * 8);
         ImGui::DragInt("Max Height (in Lines) Models", &max_height_in_lines_model, 0.2f);

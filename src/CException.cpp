@@ -10,7 +10,7 @@ CException::CException(unsigned int valeur) {
 	uiEXCValeur = valeur;
 }
 
-CException::~CException() { //On va quand même créer un destructeur par défaut et il ne va "rien" faire mais au moins on n'utilisera pas celui par défaut du compilateur
+CException::~CException() { //On va quand mï¿½me crï¿½er un destructeur par dï¿½faut et il ne va "rien" faire mais au moins on n'utilisera pas celui par dï¿½faut du compilateur
 
 }
 
@@ -22,7 +22,7 @@ void CException::EXCModfierValeur(unsigned int valeur) {
 	uiEXCValeur = valeur;
 }
 
-void CException::EXCAfficherMessage(unsigned int valeur) {
+void CException::EXCAfficherMessage() {
 	switch (uiEXCLireValeur()) {
 	case MODIF_SUR_OBJET_NON_INIT:
 		std::cout << "Modification de variable sur un objet non initialise/instancie." << std::endl;

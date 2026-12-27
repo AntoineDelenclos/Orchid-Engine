@@ -22,7 +22,7 @@ static std::string strCIMMenuBarOpenFileDialog() {
 }
 
 //Test menubar + file explorer
-void CIMMenuBar::CIMMenuBarInterfaceModule(CEngine& engine, CEngineInterface& ui) {
+void CIMMenuBar::CIMMenuBarInterfaceModule(CEngineInterface& ui) {
     ImGui::BeginMainMenuBar();
     if (ImGui::BeginMenu("Menu")) {
         if (ImGui::MenuItem("Open file", "Ctrl+O")) {

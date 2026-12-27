@@ -53,7 +53,7 @@ CEngine::CEngine() {
 
 	for (int boucle_init = 0; boucle_init < 999; boucle_init++) {
 		pgfENGFpsCounterBuffer[boucle_init] = 0.0;
-		pgfENGFrameDelayMSBuffer[boucle_init] = (GLfloat)boucle_init / 1000;
+		pgfENGFrameDelayMSBuffer[boucle_init] = static_cast<GLfloat>(boucle_init) / 1000;
 	}
 
 	uiENGState = 1;
@@ -140,7 +140,7 @@ CEngine::~CEngine() {
 void CEngine::ENGSetFpsLimit(int limit) {
 	iENGFpsLimiter = limit;
 }
-int CEngine::iENGGetFpsLimit() {
+int CEngine::iENGGetFpsLimit() const {
 	return iENGFpsLimiter;
 }
 void CEngine::ENGSetNumberOfEntities(int type_of_entity, int nb_of_ent) {
@@ -162,19 +162,19 @@ int CEngine::iENGGetTotalNumberOfEntities() {
 void CEngine::ENGSetNextFreeEntityID(int type_of_entity, unsigned int next_id) {
 	puiENGNextFreeEntitiesIDs[type_of_entity] = next_id;
 }
-void CEngine::ENGIncrementNextFreeEntityID(int type_of_entity, int val_of_inc) {
-	puiENGNextFreeEntitiesIDs[type_of_entity] += val_of_inc;
+void CEngine::ENGIncrementNextFreeEntityID(int type_of_entity, int value_of_inc) {
+	puiENGNextFreeEntitiesIDs[type_of_entity] += value_of_inc;
 }
-unsigned int CEngine::uiENGGetNextFreeEntityID(int type_of_entity) {
+unsigned int CEngine::uiENGGetNextFreeEntityID(int type_of_entity) const {
 	return puiENGNextFreeEntitiesIDs[type_of_entity];
 }
-unsigned int CEngine::uiENGGetNextFreeGlobalID() {
+unsigned int CEngine::uiENGGetNextFreeGlobalID() const {
 	return uiENGNextFreeGlobalID;
 }
 void CEngine::ENGSetAssetsTexturesFolder(std::string path) {
 	strENGAssetsTexturesFolder = path;
 }
-std::string CEngine::strENGGetAssetsTexturesFolder() {
+std::string CEngine::strENGGetAssetsTexturesFolder() const {
 	return strENGAssetsTexturesFolder;
 }
 
@@ -227,8 +227,8 @@ void CEngine::ENGFpsCounterAndLimiter() {
 	dENGDiffTime = dENGCrntTime - dENGPrevTime;
 	uiENGFpsTempCounter++;
 	if (dENGDiffTime >= 1.0 / iENGGetFpsLimit()) {
-		gfENGFpsCounter = (GLfloat)1.0 / (GLfloat)dENGDiffTime * uiENGFpsTempCounter;
-		gfENGFrameDelayMS = (GLfloat)dENGDiffTime / uiENGFpsTempCounter * 1000;
+		gfENGFpsCounter = static_cast<GLfloat>(1.0) / static_cast<GLfloat>(dENGDiffTime) * uiENGFpsTempCounter;
+		gfENGFrameDelayMS = static_cast<GLfloat>(dENGDiffTime) / uiENGFpsTempCounter * 1000;
 		dENGPrevTime = dENGCrntTime;
 		uiENGFpsTempCounter = 0;
 	}
@@ -246,7 +246,7 @@ void CEngine::ENGFpsCounterAndLimiter() {
 void CEngine::ENGCameraUpdate() {
 	CCamera camera = inpENGInputs.camINPChosenCamera;
 	camera.mat4CAMView = glm::lookAt(camera.vec3CAMCameraPosition, camera.vec3CAMCameraPosition + camera.vec3CAMCameraFront, camera.vec3CAMCameraUp);
-	camera.mat4CAMProjection = glm::perspective(glm::radians(camera.fCAMFovZoom), (float)uiENGWidth / (float)uiENGHeight, 0.1f, 100.f);
+	camera.mat4CAMProjection = glm::perspective(glm::radians(camera.fCAMFovZoom), static_cast<float>(uiENGWidth) / static_cast<float>(uiENGHeight), 0.1f, 100.f);
 	GLint modelLoc = glGetUniformLocation(shaENGCoreShader.Program, "model");
 	GLint viewLoc = glGetUniformLocation(shaENGCoreShader.Program, "view");
 	GLint projLoc = glGetUniformLocation(shaENGCoreShader.Program, "projection");
@@ -463,32 +463,32 @@ CTexture::~CTexture() {
 void CTexture::TEXSetNumeroTexture(GLuint nr_tex) {
 	guiTEXNumeroTexture = nr_tex;
 }
-GLuint CTexture::guiTEXGetNumeroTexture() {
+GLuint CTexture::guiTEXGetNumeroTexture() const {
 	return guiTEXNumeroTexture;
 }
 
 void CTexture::TEXSetTextureWidth(int width) {
 	iTEXTextureWidth = width;
 }
-int CTexture::iTEXGetTextureWidth() {
+int CTexture::iTEXGetTextureWidth() const {
 	return iTEXTextureWidth;
 }
 void CTexture::TEXSetTextureHeight(int height) {
 	iTEXTextureHeight = height;
 }
-int CTexture::iTEXGetTextureHeight() {
+int CTexture::iTEXGetTextureHeight() const {
 	return iTEXTextureHeight;
 }
 void CTexture::TEXSetNumeroChannels(int nr_chan) {
 	iTEXNumeroChannels = nr_chan;
 }
-int CTexture::iTEXGetNumeroChannels() {
+int CTexture::iTEXGetNumeroChannels() const {
 	return iTEXNumeroChannels;
 }
 void CTexture::TEXSetTransparent(bool transparent) {
 	bTEXTransparent = transparent;
 }
-bool CTexture::bTEXGetTransparent() {
+bool CTexture::bTEXGetTransparent() const {
 	return bTEXTransparent;
 }
 

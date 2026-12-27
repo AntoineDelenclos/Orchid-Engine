@@ -19,17 +19,17 @@ public:
 	int iENGFpsLimiter;
 
 	//Render pipeline
-	//Il faudra charger "../../../Assets/nom_texture.extension" Dans pstrENGTexturesPath seul nom_texture.extension sera stocké
+	//Il faudra charger "../../../Assets/nom_texture.extension" Dans pstrENGTexturesPath seul nom_texture.extension sera stockï¿½
 	std::string strENGAssetsTexturesFolder;
-	int iENGMaxNumberOfTextures;//Valeur déprécié dans la dernière version
-	std::string* pstrENGTexturesPath; //Est-ce qu'il faudrait pas mieux stocker les GLuint qui sont bind avec GlBindTexture(GL_TEXTURE_2D, texture) où texture est un GLuint
+	int iENGMaxNumberOfTextures;//Valeur dï¿½prï¿½ciï¿½ dans la derniï¿½re version
+	std::string* pstrENGTexturesPath; //Est-ce qu'il faudrait pas mieux stocker les GLuint qui sont bind avec GlBindTexture(GL_TEXTURE_2D, texture) oï¿½ texture est un GLuint
 
 	GLFWwindow* pwindowENGWindow;
 	GLFWmonitor* pmonitorENGMonitor;
 	GLuint uiENGWidth, uiENGHeight;
 	int iENGScreenWidth, iENGScreenHeight;
 	GLfloat pgfENGBackgroundColor[4];
-	//Un état en mode moteur, un autre en mode jeu par exemple
+	//Un ï¿½tat en mode moteur, un autre en mode jeu par exemple
 	GLuint uiENGState;
 	glm::vec3 vec3ENGAbsoluteEnginePosition;
 
@@ -40,12 +40,12 @@ public:
 	double dENGPrevTime, dENGCrntTime, dENGDiffTime;
 	unsigned int uiENGFpsTempCounter;
 	GLfloat gfENGFpsCounter, gfENGFrameDelayMS;
-	GLfloat pgfENGFpsCounterBuffer[1000]; //On aura donc les infos sur les dernières 1000 frames
+	GLfloat pgfENGFpsCounterBuffer[1000]; //On aura donc les infos sur les derniï¿½res 1000 frames
 	GLfloat pgfENGFrameDelayMSBuffer[1000];
-	GLuint iENGFrameNumber; //Numéro de la frame actuelle
+	GLuint iENGFrameNumber; //Numï¿½ro de la frame actuelle
 	
 	//Entities
-	int piENGNumberOfEntities[TYPES_OF_ENTITIES]; //A incrémenter et décrémenter en temps réel
+	int piENGNumberOfEntities[TYPES_OF_ENTITIES]; //A incrï¿½menter et dï¿½crï¿½menter en temps rï¿½el
 	unsigned int* puiENGNextFreeEntitiesIDs; //The next free id for each type of entity
 	unsigned int uiENGNextFreeGlobalID;
 	GLuint uiENGMaxNumberEntities;
@@ -96,19 +96,19 @@ public:
 
 	//Getters & Setters
 	void ENGSetFpsLimit(int limit);
-	int iENGGetFpsLimit();
+	int iENGGetFpsLimit() const;
 	void ENGSetNumberOfEntities(int type_of_entity, int nb_of_ent);
-	void ENGIncreaseNumberOfEntities(int type_of_entity, int value_of_inc);
+	void ENGIncreaseNumberOfEntities(int type_of_entity, int increase_value);
 	int iENGGetNumberOfEntitiesTypeX(int type_of_entity);
 	//int iENGGetActiveNumberOfEntitiesTypeX(int type_of_entity);
 	//int iENGGetDisableNumberOfEntitiesTypeX(int type_of_entity);
 	int iENGGetTotalNumberOfEntities();
 	void ENGSetNextFreeEntityID(int type_of_entity, unsigned int next_id);
 	void ENGIncrementNextFreeEntityID(int type_of_entity, int value_of_inc);
-	unsigned int uiENGGetNextFreeEntityID(int type_of_entity);
-	unsigned int uiENGGetNextFreeGlobalID();
+	unsigned int uiENGGetNextFreeEntityID(int type_of_entity) const;
+	unsigned int uiENGGetNextFreeGlobalID() const;
 	void ENGSetAssetsTexturesFolder(std::string path);
-	std::string strENGGetAssetsTexturesFolder();
+	std::string strENGGetAssetsTexturesFolder() const;
 	
 	//CRender* rdrENGGetRenderPipeline();
 
@@ -153,15 +153,15 @@ public:
 	~CTexture();
 
 	void TEXSetNumeroTexture(GLuint nr_tex);
-	GLuint guiTEXGetNumeroTexture();
+	GLuint guiTEXGetNumeroTexture() const;
 	void TEXSetTextureWidth(int width);
-	int iTEXGetTextureWidth();
+	int iTEXGetTextureWidth() const;
 	void TEXSetTextureHeight(int height);
-	int iTEXGetTextureHeight();
+	int iTEXGetTextureHeight() const;
 	void TEXSetNumeroChannels(int nr_chan);
-	int iTEXGetNumeroChannels();
+	int iTEXGetNumeroChannels() const;
 	void TEXSetTransparent(bool transparent);
-	bool bTEXGetTransparent();
+	bool bTEXGetTransparent() const;
 
 	void TEXBinding(CEngine& engine);
 	

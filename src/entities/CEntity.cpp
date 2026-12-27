@@ -22,7 +22,7 @@ CEntity::CEntity(entity_type_enum type, unsigned int id, glm::vec3 position, con
 		strENTName = "Face " + std::to_string(id);
 	case cube:
 		strENTName = "Cube " + std::to_string(id);
-		pgfENTVertices = (GLfloat*)cubeVertices();
+		pgfENTVertices = cubeVertices();
 	case polyhedron:
 		strENTName = "Polyhedron " + std::to_string(id);
 	case dir_light:
