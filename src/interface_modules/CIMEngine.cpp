@@ -18,8 +18,7 @@ void CIMEngine::CIMEngineInterfaceModule(CEngine& engine, CEngineInterface& ui) 
     }
     std::string FPS = std::to_string(engine.gfENGFpsCounter);
     std::string ms = std::to_string(engine.gfENGFrameDelayMS);
-    std::string FPS_MS_TEXT = "Frame " + std::to_string(engine.iENGFrameNumber) + "\nFPS : " + std::to_string(engine.gfENGFpsCounter) + " / FrameTime : " + std::to_string(engine.gfENGFrameDelayMS) + " ms";
-    ImGui::Text(FPS_MS_TEXT.c_str());
+    ImGui::Text("Frame %d\nFPS : %.1f / FrameTime : %.2f ms", engine.iENGFrameNumber, engine.gfENGFpsCounter, engine.gfENGFrameDelayMS);
     ImGui::Text("Frame Limite");
     ImGui::SameLine();
     ImGui::SliderInt("##", &ui.iEGIFpsLimiter, 1, 400); //"##" <=> label vide

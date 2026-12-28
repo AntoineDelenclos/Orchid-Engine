@@ -10,7 +10,7 @@ CException::CException(unsigned int valeur) {
 	uiEXCValeur = valeur;
 }
 
-CException::~CException() { //On va quand m�me cr�er un destructeur par d�faut et il ne va "rien" faire mais au moins on n'utilisera pas celui par d�faut du compilateur
+CException::~CException() { //On va quand meme créer un destructeur par défaut et il ne va "rien" faire mais au moins on n'utilisera pas celui par défaut du compilateur
 
 }
 

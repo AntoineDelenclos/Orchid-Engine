@@ -117,7 +117,7 @@ void CIMEntitiesLists::CIMEntitiesListsInterfaceModule(CEngine& engine, CEngineI
         ImGui::EndChild();
     }
 
-    std::string strHeaderSpotLight = "Spotlight entities ("; strHeaderSpotLight += std::to_string(engine.iENGGetNumberOfEntitiesTypeX(spot_light)).c_str(); strHeaderSpotLight += ')';
+    std::string strHeaderSpotLight = "Spotlight entities ("; strHeaderSpotLight += std::to_string(engine.iENGGetNumberOfEntitiesTypeX(spot_light)); strHeaderSpotLight += ')';
     if (ImGui::CollapsingHeader(strHeaderSpotLight.c_str(), ImGuiTreeNodeFlags_DefaultOpen)) {
         int draw_lines_spot = engine.iENGGetNumberOfEntitiesTypeX(spot_light);
         static int max_height_in_lines_spot = 5;

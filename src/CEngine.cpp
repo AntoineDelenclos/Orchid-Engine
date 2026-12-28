@@ -366,13 +366,10 @@ void CEngine::ENGFrameUpdate() {
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); //Et de mettre la couleur que l'on souhaite
 	ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 	//Rendering update
-	//ENGWireframeUpdate();
 	//ENGCameraUpdate();
 	ENGFpsCounterAndLimiter();
 
 	//ENGRender();
-
-	//Interface update
 }
 
 ////// ENTITY RELATED //////

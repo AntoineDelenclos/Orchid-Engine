@@ -5,7 +5,7 @@
 
 //Display informations about selected entity : ID, Position X,Y,Z et texture pour l'instant
 void CIMSelectedEntity::CIMSelectedEntityInterfaceModule(CEngine& engine, CEngineInterface& ui) {
-    ImGui::Begin("Selected entity"); //Essayer de passer le nom de l'entit�
+    ImGui::Begin("Selected entity"); //Essayer de passer le nom de l'entité
     //Pour nos diff�rentes entit�s cubes
     if (ui.siEGISelectedEntity_cube >= 0 && ui.siEGISelectedType == 0) {
         ImGui::Checkbox("Active", &engine.pcubENGCubeEntitiesList[ui.siEGISelectedEntity_cube].bENTActive);
