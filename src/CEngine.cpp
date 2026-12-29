@@ -19,8 +19,11 @@ CEngine::CEngine() {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
 	// glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, 1); //Va permettre d'accéder au Debug Context (version 4.3+)
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); //Permet d'utiliser le GPU et les vertex (nouveautes OpenGL)
-	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE); //Obligatoire pour macOS
 	glfwWindowHint(GLFW_RESIZABLE, GL_TRUE); //Fenetre redimensionnable ou non
+	#ifdef __APPLE__
+    	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE); //Obligatoire pour macOS
+    	glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GL_TRUE); //Pour améliorer la netteté sur les écrans Retina
+    #endif
 
 	uiENGWidth = 1920;
 	uiENGHeight = 1080;
